@@ -1081,7 +1081,7 @@
       <div class="contact-item">
         <h4>Расписание консультаций</h4>
         <p>Вторник, четверг: 14:00 – 16:30</p>
-        <p>Кабинет 7 (Мастерские корпуса № 2 по ул.Заводская,д.5/1)</p>
+        <p>Кабинет 7 (Мастерские, ул.Заводская,д.5/1)</p>
         <p style="margin-top: 8px;">Также онлайн в MAX</p>
       </div>
       <div class="feedback-form">
@@ -1324,21 +1324,7 @@
   setupQuiz('quiz3', 'checkQuiz3');
 
   // ---------- ОБРАТНАЯ СВЯЗЬ ----------
-  document.getElementById('sendFeedback').addEventListener('click', function() {
-    const name = document.getElementById('feedbackName').value.trim();
-    const contact = document.getElementById('feedbackContact').value.trim();
-    const question = document.getElementById('feedbackQuestion').value.trim();
-
-    if (!name || !question) {
-      alert('Заполни имя и вопрос — я же должен знать, кому отвечать :)');
-      return;
-    }
-
-    alert(`Спасибо, ${name}! Вопрос отправлен мастеру. Ответ придёт на ${contact || 'указанный контакт'} в течение дня.`);
-    document.getElementById('feedbackName').value = '';
-    document.getElementById('feedbackContact').value = '';
-    document.getElementById('feedbackQuestion').value = '';
-  });
+  <a href="mailto:ownlock@mail.ru" class="btn" style="display: inline-block; padding: 15px 30px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 8px; font-weight: bold;">Задать вопрос</a>
 </script>
 
 </body>
