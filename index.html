@@ -8,6 +8,49 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
   <title>БАС: от первого винта до полёта | Учебный помощник</title>
   <style>
+    /* Карточки курса — как ссылки на PDF */
+.course-card a.pdf-link {
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  height: 100%;
+}
+
+.course-card a.pdf-link::after {
+  content: "📥 Скачать PDF";
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 14px;
+  color: var(--accent-orange);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-top: 1px dashed rgba(255, 123, 44, 0.35);
+  transition: color 0.2s;
+}
+
+.course-card:hover a.pdf-link::after {
+  color: var(--accent-green);
+}
+
+.course-card .pdf-badge {
+  display: inline-block;
+  background: rgba(255, 123, 44, 0.15);
+  color: var(--accent-orange);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 123, 44, 0.4);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.course-card .pdf-badge::before {
+  content: "PDF ";
+  color: var(--accent-green);
+}
     /* ---------- СБРОС И БАЗА ---------- */
     * {
       margin: 0;
@@ -734,54 +777,83 @@
   </section>
 
   <!-- КУРС -->
-  <section id="course" class="container">
-    <h2 class="section-title">Курс: от винта до контроллера</h2>
-    <p class="section-desc">Семь модулей — от «что такое рама» до «почему коптер уводит в сторону». Каждый блок — с примерами из реальной мастерской.</p>
-    <div class="course-grid">
-      <div class="course-card">
+ <section id="course" class="container">
+  <h2 class="section-title">Курс: от винта до контроллера</h2>
+  <p class="section-desc">Семь модулей — от «что такое рама» до «почему коптер уводит в сторону». Каждый блок — с примерами из реальной мастерской. Нажми на карточку — скачаешь PDF-конспект.</p>
+  <div class="course-grid">
+
+    <div class="course-card">
+      <a href="modul_01_ustroystvo_bpla.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">01</div>
         <h3>Устройство БПЛА</h3>
         <p>Рама, моторы, полётный контроллер, регуляторы оборотов (ESC), аккумуляторы, приёмники. Что за что отвечает.</p>
         <span class="tag">база</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_02_principy_sborki.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">02</div>
         <h3>Принципы сборки</h3>
         <p>Порядок сборки квадрокоптера, компоновка, выбор крепежа, как не перепутать винты и не спалить электронику.</p>
         <span class="tag">практика</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_03_payka_elektrika.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">03</div>
         <h3>Пайка и электрика</h3>
         <p>Как паять разъёмы XT60, не перегреть плату, проверить полярность и избежать короткого замыкания.</p>
         <span class="tag">электрика</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_04_nastroyka_kalibrovka.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">04</div>
         <h3>Настройка и калибровка</h3>
         <p>Калибровка акселерометра, компаса, настройка режимов полёта, прошивка полётного контроллера.</p>
         <span class="tag">софт</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_05_reglamentnoe_obsluzhivanie.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">05</div>
         <h3>Регламентное обслуживание</h3>
         <p>Чистка моторов, проверка пропеллеров, балансировка, уход за аккумуляторами и хранение.</p>
         <span class="tag">сервис</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_06_tipovye_neispravnosti.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">06</div>
         <h3>Типовые неисправности</h3>
         <p>Почему коптер не взлетает, дрожит, уводит в сторону — пошаговые чек-листы диагностики.</p>
         <span class="tag">ремонт</span>
-      </div>
-      <div class="course-card">
+      </a>
+    </div>
+
+    <div class="course-card">
+      <a href="modul_07_bezopasnost_pravila.pdf" class="pdf-link" download>
+        <span class="pdf-badge">конспект</span>
         <div class="num">07</div>
         <h3>Безопасность и правила</h3>
         <p>Где можно летать, что делать перед вылетом, как не порезаться винтом и не нарушить закон.</p>
         <span class="tag">важно</span>
-      </div>
+      </a>
     </div>
-  </section>
+
+  </div>
+</section>
 
   <!-- ВИРТУАЛЬНЫЙ КОНСТРУКТОР -->
   <section id="constructor" class="container">
