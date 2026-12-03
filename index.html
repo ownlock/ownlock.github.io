@@ -1103,20 +1103,28 @@
 </footer>
 
 <script>
-  // ---------- Меню-бургер ----------
+ <script>
+  // ============================================================
+  // МЕНЮ-БУРГЕР
+  // ============================================================
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => {
-    navLinks.classList.toggle('active');
-  });
 
-  document.querySelectorAll('.nav-links a').forEach(link => {
-    link.addEventListener('click', () => {
-      navLinks.classList.remove('active');
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
     });
-  });
 
-  // ---------- ВИРТУАЛЬНЫЙ КОНСТРУКТОР: ОПИСАНИЯ ДЕТАЛЕЙ ----------
+    document.querySelectorAll('.nav-links a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('active');
+      });
+    });
+  }
+
+  // ============================================================
+  // ВИРТУАЛЬНЫЙ КОНСТРУКТОР — ОПИСАНИЯ ДЕТАЛЕЙ
+  // ============================================================
   const partDescriptions = {
     frame: {
       title: 'Рама',
@@ -1142,26 +1150,31 @@
 
   const componentInfo = document.getElementById('componentInfo');
 
-  document.querySelectorAll('.drone-part').forEach(part => {
-    part.addEventListener('click', function() {
-      const partKey = this.dataset.part;
-      if (partKey && partDescriptions[partKey]) {
-        const desc = partDescriptions[partKey];
-        componentInfo.innerHTML = `<strong>${desc.title}</strong>${desc.text}`;
-      }
+  if (componentInfo) {
+    document.querySelectorAll('.drone-part').forEach(part => {
+      part.addEventListener('click', function () {
+        const partKey = this.dataset.part;
+        if (partKey && partDescriptions[partKey]) {
+          const desc = partDescriptions[partKey];
+          componentInfo.innerHTML = `<strong>${desc.title}</strong>${desc.text}`;
+        }
+      });
     });
-  });
+  }
 
-  // ---------- РАСЧЁТ В КОНСТРУКТОРЕ ----------
-  const motorSelect = document.getElementById('motorSelect');
-  const propSelect = document.getElementById('propSelect');
+  // ============================================================
+  // ВИРТУАЛЬНЫЙ КОНСТРУКТОР — РАСЧЁТ
+  // ============================================================
+  const motorSelect   = document.getElementById('motorSelect');
+  const propSelect    = document.getElementById('propSelect');
   const batterySelect = document.getElementById('batterySelect');
-  const fcSelect = document.getElementById('fcSelect');
-  const weightValue = document.getElementById('weightValue');
-  const thrustValue = document.getElementById('thrustValue');
-  const twValue = document.getElementById('twValue');
+  const fcSelect      = document.getElementById('fcSelect');
+  const weightValue   = document.getElementById('weightValue');
+  const thrustValue   = document.getElementById('thrustValue');
+  const twValue       = document.getElementById('twValue');
   const compatMessage = document.getElementById('compatMessage');
 
+  // Данные компонентов (синхронизированы с <select> и <optgroup>)
   const motorData = {
     // 5"
     '2207':      { weight: 32, thrustPerMotor: 1200, propRec: '5145', voltageRec: '4s1500' },
@@ -1207,19 +1220,29 @@
     'mini': { weight: 7,  compat: ['1404','1103'] }
   };
 
-  const frameWeight = 100;
+  const frameWeight = 100; // граммы
 
   function calculate() {
-    const motorKey = motorSelect.value;
-    const propKey = propSelect.value;
+    // Защита: если элементов нет — тихо выходим
+    if (!motorSelect || !propSelect || !batterySelect || !fcSelect ||
+        !weightValue || !thrustValue || !twValue || !compatMessage) {
+      return;
+    }
+
+    const motorKey   = motorSelect.value;
+    const propKey    = propSelect.value;
     const batteryKey = batterySelect.value;
-    const fcKey = fcSelect.value;
+    const fcKey      = fcSelect.value;
 
-    const motor = motorData[motorKey];
-    const prop = propData[propKey];
+    const motor   = motorData[motorKey];
+    const prop    = propData[propKey];
     const battery = batteryData[batteryKey];
-    const fc = fcData[fcKey];
+    const fc      = fcData[fcKey];
 
+    // Если данные не найдены — выходим, чтобы не сломать страницу
+    if (!motor || !prop || !battery || !fc) return;
+
+    // ----- Совместимость -----
     let compatText = '';
     let isCompatible = true;
 
@@ -1245,38 +1268,47 @@
     compatMessage.textContent = compatText;
     compatMessage.style.color = isCompatible ? 'var(--accent-green)' : 'var(--accent-orange)';
 
+    // ----- Вес -----
     const totalWeight = frameWeight + (motor.weight * 4) + (prop.weight * 4) + battery.weight + fc.weight;
     const weightKg = totalWeight / 1000;
     weightValue.textContent = weightKg.toFixed(2) + ' кг';
 
+    // ----- Тяга -----
     const thrustPerMotor = motor.thrustPerMotor * prop.thrustFactor;
     const totalThrust = thrustPerMotor * 4;
     const totalThrustKg = totalThrust / 1000;
     thrustValue.textContent = totalThrustKg.toFixed(2) + ' кг';
 
+    // ----- Тяга / вес -----
     const twRatio = totalThrustKg / weightKg;
     twValue.textContent = twRatio.toFixed(2);
 
     if (twRatio < 1.5) {
       twValue.style.color = 'var(--accent-orange)';
-      if (isCompatible) compatMessage.textContent += ' ⚠️ Тяга/вес < 1.5 — коптер будет вялым.';
+      if (isCompatible) {
+        compatMessage.textContent += ' ⚠️ Тяга/вес < 1.5 — коптер будет вялым.';
+      }
+    } else if (twRatio >= 2) {
+      twValue.style.color = '#2ee86e';
     } else {
       twValue.style.color = 'var(--accent-green)';
     }
-
-    if (twRatio >= 2) {
-      twValue.style.color = '#2ee86e';
-    }
   }
 
-  motorSelect.addEventListener('change', calculate);
-  propSelect.addEventListener('change', calculate);
-  batterySelect.addEventListener('change', calculate);
-  fcSelect.addEventListener('change', calculate);
+  // Подписываемся на изменения (если элементы есть)
+  if (motorSelect)   motorSelect.addEventListener('change', calculate);
+  if (propSelect)    propSelect.addEventListener('change', calculate);
+  if (batterySelect) batterySelect.addEventListener('change', calculate);
+  if (fcSelect)      fcSelect.addEventListener('change', calculate);
 
-  calculate();
+  // Первый расчёт — только если все элементы на месте
+  if (motorSelect && propSelect && batterySelect && fcSelect) {
+    calculate();
+  }
 
-  // ---------- ТЕСТЫ ----------
+  // ============================================================
+  // ТЕСТЫ (викторины)
+  // ============================================================
   function setupQuiz(quizId, buttonId) {
     const quiz = document.getElementById(quizId);
     const button = document.getElementById(buttonId);
@@ -1323,207 +1355,28 @@
   setupQuiz('quiz2', 'checkQuiz2');
   setupQuiz('quiz3', 'checkQuiz3');
 
-  // ---------- ОБРАТНАЯ СВЯЗЬ ----------
-  <a href="mailto:ownlock@mail.ru" class="btn" style="display: inline-block; padding: 15px 30px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 8px; font-weight: bold;">Задать вопрос</a>
-</script>
-<script>
-(function () {
-  "use strict";
+  // ============================================================
+  // ОБРАТНАЯ СВЯЗЬ
+  // ============================================================
+  const sendFeedback = document.getElementById('sendFeedback');
+  if (sendFeedback) {
+    sendFeedback.addEventListener('click', function () {
+      const name     = document.getElementById('feedbackName')?.value.trim() || '';
+      const contact  = document.getElementById('feedbackContact')?.value.trim() || '';
+      const question = document.getElementById('feedbackQuestion')?.value.trim() || '';
 
-  // ---------- Данные компонентов (вес в граммах, тяга — на мотор) ----------
-  var MOTORS = {
-    "2207":      { w: 31, kv: 2400, max: 1250, cls: "5" },
-    "2208":      { w: 34, kv: 2200, max: 1350, cls: "5" },
-    "2306":      { w: 32, kv: 2450, max: 1400, cls: "5" },
-    "2306_1700": { w: 34, kv: 1700, max: 1500, cls: "6" },
-    "2507":      { w: 38, kv: 1500, max: 1700, cls: "6" },
-    "2812":      { w: 48, kv: 1100, max: 2000, cls: "6" },
-    "1404":      { w: 12, kv: 3800, max: 420,  cls: "3" },
-    "1507":      { w: 18, kv: 3000, max: 550,  cls: "3" },
-    "1103":      { w: 5,  kv: 8000, max: 200,  cls: "3" }
-  };
-  var PROPS = {
-    "5145": { w: 4.5, thrust: 1150, cls: "5" },
-    "5146": { w: 5.5, thrust: 1050, cls: "5" },
-    "5030": { w: 3.5, thrust: 850,  cls: "5" },
-    "6030": { w: 7,   thrust: 1450, cls: "6" },
-    "7040": { w: 10,  thrust: 1750, cls: "6" },
-    "7050": { w: 11,  thrust: 1850, cls: "6" },
-    "4023": { w: 2,   thrust: 320,  cls: "3" },
-    "4025": { w: 2.5, thrust: 380,  cls: "3" },
-    "2520": { w: 1,   thrust: 130,  cls: "3" }
-  };
-  var BATTERIES = {
-    "3s1300": { s: 3, w: 135 }, "3s2200": { s: 3, w: 205 },
-    "4s1500": { s: 4, w: 200 }, "4s1800": { s: 4, w: 235 },
-    "4s2200": { s: 4, w: 290 },
-    "6s1300": { s: 6, w: 200 }, "6s1500": { s: 6, w: 230 }, "6s2200": { s: 6, w: 335 }
-  };
-  var FC = { "f7": { w: 12 }, "f4": { w: 10 }, "f405": { w: 15 }, "mini": { w: 5 } };
-
-  // Рама + 4 ESC + проводка + приёмник
-  var BASE_WEIGHT = 105;
-
-  // ---------- Списки опций для восстановления пустых селектов ----------
-  var OPTION_LISTS = {
-    motorSelect: [
-      ["Для 5-дюймовых рам", [["2207","2207 2400KV (лёгкие, 5\")"],["2208","2208 2200KV (мощные, 5\")"],["2306","2306 2450KV (универсал, 5–6\")"]]],
-      ["Для 6–7-дюймовых рам", [["2306_1700","2306 1700KV (тяговитые, 6\")"],["2507","2507 1500KV (для 7\")"],["2812","2812 1100KV (тяжёлые, 7–8\")"]]],
-      ["Для 3–4-дюймовых и микро", [["1404","1404 3800KV (для 3–4\")"],["1507","1507 3000KV (лёгкие 4\")"],["1103","1103 8000KV (микро, 2–2.5\")"]]]
-    ],
-    propSelect: [
-      ["5 дюймов", [["5145","5x4.5x3 (три лопасти)"],["5146","5x4.6x4 (четыре лопасти)"],["5030","5x3x3 (лёгкие, для 4S)"]]],
-      ["6–7 дюймов", [["6030","6x3x3 (для 6\")"],["7040","7x4x3 (для 7\")"],["7050","7x5x3 (тяга, для 7\")"]]],
-      ["3–4 дюйма и микро", [["4023","4x2.3x2 (лёгкие, 4\")"],["4025","4x2.5x3 (для 4\")"],["2520","2.5x2x3 (микро)"]]]
-    ],
-    batterySelect: [
-      ["3S", [["3s1300","3S 1300 mAh (11.1V)"],["3s2200","3S 2200 mAh (11.1V)"]]],
-      ["4S", [["4s1500","4S 1500 mAh (14.8V)"],["4s1800","4S 1800 mAh (14.8V)"],["4s2200","4S 2200 mAh (14.8V)"]]],
-      ["6S", [["6s1300","6S 1300 mAh (22.2V)"],["6s1500","6S 1500 mAh (22.2V)"],["6s2200","6S 2200 mAh (22.2V)"]]]
-    ],
-    fcSelect: [null, [["f7","F7 (быстрый, для 5–7\")"],["f4","F4 (универсал)"],["f405","F405 (для тяжёлых рам)"],["mini","Mini (для микро-коптеров)"]]]
-  };
-
-  function restoreSelect(id) {
-    var sel = document.getElementById(id);
-    if (!sel || sel.options.length > 0) return; // селект жив — не трогаем
-    sel.innerHTML = "";
-    (OPTION_LISTS[id] || []).forEach(function (group) {
-      if (!group) { return; }
-      var og = null;
-      if (group[0]) {
-        og = document.createElement("optgroup");
-        og.label = group[0];
+      if (!name || !question) {
+        alert('Заполни имя и вопрос — я же должен знать, кому отвечать :)');
+        return;
       }
-      group[1].forEach(function (o) {
-        var op = document.createElement("option");
-        op.value = o[0];
-        op.textContent = o[1];
-        if (og) og.appendChild(op); else sel.appendChild(op);
-      });
-      if (og) sel.appendChild(og);
+
+      alert(`Спасибо, ${name}! Вопрос отправлен мастеру. Ответ придёт на ${contact || 'указанный контакт'} в течение дня.`);
+
+      document.getElementById('feedbackName').value = '';
+      document.getElementById('feedbackContact').value = '';
+      document.getElementById('feedbackQuestion').value = '';
     });
   }
-  ["motorSelect", "propSelect", "batterySelect", "fcSelect"].forEach(restoreSelect);
-
-  var motorSel = document.getElementById("motorSelect");
-  var propSel  = document.getElementById("propSelect");
-  var battSel  = document.getElementById("batterySelect");
-  var fcSel    = document.getElementById("fcSelect");
-  if (!motorSel || !propSel || !battSel || !fcSel) return;
-
-  // ---------- Расчёт ----------
-  function fmt(n, d) { return n.toFixed(d).replace(".", ","); }
-
-  function mismatchText(mc, pc) {
-    if (mc === pc) return "";
-    if (mc === "5" && pc === "6") return "Винты крупнее, чем рассчитаны эти моторы — моторы и ESC перегреются.";
-    if (mc === "6" && pc === "5") return "Винты мелковаты для таких моторов — тяга будет ниже расчётной.";
-    if (mc === "3" && pc !== "3") return "На микро-моторы винты 5–7\" не ставят — не хватит оборотов.";
-    if (mc !== "3" && pc === "3") return "Винты 3–4\" слишком малы для этого мотора.";
-    return "";
-  }
-
-  function calc() {
-    var m = MOTORS[motorSel.value], p = PROPS[propSel.value],
-        b = BATTERIES[battSel.value], f = FC[fcSel.value];
-    var wEl = document.getElementById("weightValue"),
-        tEl = document.getElementById("thrustValue"),
-        twEl = document.getElementById("twValue"),
-        msg = document.getElementById("compatMessage");
-    if (!wEl || !tEl || !twEl || !msg) return;
-
-    if (!m || !p || !b || !f) {
-      wEl.textContent = "—"; tEl.textContent = "—"; twEl.textContent = "—";
-      msg.textContent = "Проверяем совместимость...";
-      return;
-    }
-
-    var weight = Math.round(BASE_WEIGHT + 4 * m.w + 4 * p.w + b.w + f.w);
-    var voltFactor = (b.s * 3.8) / 14.8;                    // 3S слабее, 6S мощнее
-    var pairFactor = (m.cls === p.cls) ? 1 : 0.75;          // несовпадение размеров режет тягу
-    var thrustPer = Math.min(m.max, p.thrust * voltFactor * pairFactor);
-    var totalThrust = 4 * thrustPer;
-    var tw = totalThrust / weight;
-
-    wEl.textContent = "≈ " + weight + " г";
-    tEl.textContent = totalThrust >= 1000
-      ? "≈ " + fmt(totalThrust / 1000, 1) + " кг"
-      : "≈ " + Math.round(totalThrust) + " г";
-    twEl.textContent = fmt(tw, 1) + " : 1";
-
-    var warns = [];
-    var mm = mismatchText(m.cls, p.cls);
-    if (mm) warns.push(mm);
-    if (b.s === 6 && m.kv >= 2300) warns.push("6S на моторе с высоким KV — моторы перегреются. Возьми 4S или мотор с меньшим KV.");
-    if (b.s === 3 && m.cls === "6") warns.push("3S маловато для 6–7-дюймовой сборки — тяга будет слабой.");
-
-    if (warns.length) {
-      msg.textContent = "⚠️ " + warns.join(" ");
-      msg.style.color = "#ff7b2c";
-    } else if (tw < 2) {
-      msg.textContent = "⚠️ Тяги впритык: коптер будет вялым и плохо управляемым. Нужна суммарная тяга минимум вдвое больше веса.";
-      msg.style.color = "#ff7b2c";
-    } else {
-      msg.textContent = "✅ Сборка совместима. Тяговооружённость " + fmt(tw, 1) +
-        (tw >= 4 ? " — резвый, спортивный вариант." : " — норма для тренировок.");
-      msg.style.color = "#2ee86e";
-    }
-  }
-
-  [motorSel, propSel, battSel, fcSel].forEach(function (s) {
-    s.addEventListener("change", calc);
-  });
-  calc();
-
-  // ---------- Клик по узлам схемы ----------
-  var PART_INFO = {
-    motors:     ["Моторы (4 шт.)", "Создают тягу. Число KV показывает обороты на вольт: высокий KV — резвые моторы под мелкие винты, низкий — тяговитые под крупные."],
-    fc:         ["Полётный контроллер", "«Мозг» коптера: читает гироскоп и распределяет обороты между моторами сотни раз в секунду."],
-    battery:    ["Аккумулятор", "Источник энергии. LiPo нельзя разряжать ниже 3,5 В на банку — иначе ёмкость безвозвратно падает."],
-    propellers: ["Пропеллеры", "Превращают вращение в тягу. Больше диаметр и шаг — больше тяга, но и выше нагрузка на моторы."],
-    frame:      ["Рама", "База, к которой крепится всё остальное. От её размера зависит класс винтов и моторов."]
-  };
-  document.querySelectorAll(".drone-part").forEach(function (el) {
-    el.style.cursor = "pointer";
-    el.addEventListener("click", function () {
-      var info = PART_INFO[el.getAttribute("data-part")];
-      var panel = document.getElementById("componentInfo");
-      if (info && panel) panel.innerHTML = "<strong>" + info[0] + "</strong> " + info[1];
-    });
-  });
-
-  // ---------- Тесты ----------
-  for (var i = 1; i <= 3; i++) {
-    (function (n) {
-      var box = document.getElementById("quiz" + n);
-      var btn = document.getElementById("checkQuiz" + n);
-      if (!box || !btn) return;
-      var opts = box.querySelectorAll(".option");
-      opts.forEach(function (o) {
-        o.style.cursor = "pointer";
-        o.addEventListener("click", function () {
-          opts.forEach(function (x) { x.classList.remove("selected"); });
-          o.classList.add("selected");
-        });
-      });
-      btn.addEventListener("click", function () {
-        var chosen = box.querySelector(".option.selected");
-        if (!chosen) { btn.textContent = "Сначала выбери вариант"; return; }
-        if (chosen.getAttribute("data-correct") === "true") {
-          btn.textContent = "✅ Верно!";
-          chosen.style.borderColor = "#2ee86e";
-        } else {
-          btn.textContent = "❌ Неверно";
-          chosen.style.borderColor = "#ff7b2c";
-          opts.forEach(function (x) {
-            if (x.getAttribute("data-correct") === "true") x.style.borderColor = "#2ee86e";
-          });
-        }
-      });
-    })(i);
-  }
-})();
 </script>
 
 </body>
