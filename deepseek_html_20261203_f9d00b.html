@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>БАС: от первого винта до полёта | Учебный помощник</title>
+  <style>
+    /* ---------- СБРОС И БАЗА ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+
+    :root {
+      --graphite: #1e1f2b;
+      --graphite-light: #2a2c3a;
+      --graphite-card: #31344a;
+      --accent-orange: #ff7b2c;
+      --accent-green: #2ee86e;
+      --text-light: #f0f2fa;
+      --text-muted: #b4b9d6;
+      --border-glow: rgba(255, 123, 44, 0.3);
+      --shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+      --radius: 24px;
+      --radius-sm: 16px;
+    }
+
+    body {
+      background-color: var(--graphite);
+      color: var(--text-light);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 {
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    a, button {
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* ---------- ХЕДЕР / НАВИГАЦИЯ ---------- */
+    .site-header {
+      background: rgba(30, 31, 43, 0.9);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      border-bottom: 1px solid rgba(255, 123, 44, 0.2);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: white;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-icon {
+      display: inline-block;
+      width: 32px;
+      height: 32px;
+      background: var(--accent-orange);
+      border-radius: 10px 2px 10px 2px;
+      transform: rotate(5deg);
+      position: relative;
+    }
+
+    .logo-icon::after {
+      content: "✈";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-5deg);
+      color: #1e1f2b;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-weight: 500;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-size: 0.95rem;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-orange);
+      border-bottom-color: var(--accent-orange);
+    }
+
+    .menu-toggle {
+      display: none;
+      background: none;
+      border: none;
+      color: white;
+      font-size: 2rem;
+      line-height: 1;
+    }
+
+    /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
+    .hero {
+      padding: 60px 0 70px;
+      background: radial-gradient(circle at 80% 10%, rgba(255, 123, 44, 0.15), transparent 50%);
+    }
+
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 800px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 4.2rem);
+      line-height: 1.1;
+      color: white;
+    }
+
+    .hero h1 span {
+      color: var(--accent-orange);
+      display: inline-block;
+      border-bottom: 6px solid var(--accent-orange);
+      line-height: 1.2;
+    }
+
+    .hero-sub {
+      font-size: 1.25rem;
+      color: var(--text-muted);
+      max-width: 600px;
+    }
+
+    .btn-primary {
+      background: var(--accent-orange);
+      color: #0f1018;
+      padding: 16px 40px;
+      border: none;
+      border-radius: 60px;
+      font-size: 1.2rem;
+      font-weight: 700;
+      width: fit-content;
+      box-shadow: 0 8px 25px rgba(255, 123, 44, 0.35);
+      letter-spacing: -0.01em;
+      transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 18px 30px rgba(255, 123, 44, 0.5);
+    }
+
+    /* ---------- ОБЩИЕ СЕКЦИИ ---------- */
+    section {
+      padding: 70px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .section-title {
+      font-size: 2.2rem;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-title::before {
+      content: "";
+      display: block;
+      width: 6px;
+      height: 32px;
+      background: var(--accent-orange);
+      border-radius: 6px;
+    }
+
+    .section-desc {
+      color: var(--text-muted);
+      margin-bottom: 48px;
+      font-size: 1.1rem;
+      max-width: 700px;
+    }
+
+    /* ---------- КУРС (КАРТОЧКИ ТЕМ) ---------- */
+    .course-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .course-card {
+      background: var(--graphite-light);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      transition: all 0.2s;
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      box-shadow: var(--shadow);
+    }
+
+    .course-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--accent-orange);
+      background: var(--graphite-card);
+    }
+
+    .course-card .num {
+      display: inline-block;
+      background: var(--accent-orange);
+      color: #1e1f2b;
+      font-weight: 800;
+      font-size: 1.2rem;
+      width: 40px;
+      height: 40px;
+      line-height: 40px;
+      text-align: center;
+      border-radius: 12px;
+      margin-bottom: 18px;
+    }
+
+    .course-card h3 {
+      font-size: 1.4rem;
+      margin-bottom: 10px;
+    }
+
+    .course-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.06);
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 30px;
+      font-size: 0.75rem;
+      color: var(--accent-green);
+      border: 1px solid rgba(46, 232, 110, 0.3);
+    }
+
+    /* ---------- ВИРТУАЛЬНЫЙ КОНСТРУКТОР ---------- */
+    .constructor-wrapper {
+      display: flex;
+      flex-direction: row;
+      gap: 40px;
+      background: var(--graphite-light);
+      border-radius: var(--radius);
+      padding: 40px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(255, 123, 44, 0.15);
+    }
+
+    .drone-visual {
+      flex: 1.2;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .drone-svg-container {
+      background: #101117;
+      border-radius: 30px;
+      padding: 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .drone-svg-container svg {
+      max-width: 100%;
+      height: auto;
+    }
+
+    .click-hint {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      text-align: center;
+      margin-top: 4px;
+    }
+
+    .component-info-panel {
+      background: var(--graphite-card);
+      border-radius: var(--radius-sm);
+      padding: 18px 20px;
+      border-left: 6px solid var(--accent-orange);
+      min-height: 110px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+    }
+
+    .component-info-panel strong {
+      color: var(--accent-orange);
+      font-size: 1.1rem;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .configurator-controls {
+      flex: 0.9;
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .select-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .select-group label {
+      font-weight: 600;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .select-group select {
+      background: #101117;
+      color: white;
+      border: 1px solid #3d405b;
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 1rem;
+      outline: none;
+      transition: border 0.2s;
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .select-group select:focus {
+      border-color: var(--accent-orange);
+    }
+
+    .calc-result {
+      background: #101117;
+      border-radius: 16px;
+      padding: 20px;
+      margin-top: 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid rgba(46, 232, 110, 0.2);
+    }
+
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+      padding-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .result-row span:last-child {
+      font-weight: 700;
+      color: var(--accent-green);
+    }
+
+    .compat-message {
+      font-size: 0.95rem;
+      color: var(--accent-orange);
+      font-weight: 600;
+      margin-top: 6px;
+    }
+
+    /* ---------- РАЗБОР ПОЛЁТОВ ---------- */
+    .error-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 24px;
+    }
+
+    .error-card {
+      background: var(--graphite-light);
+      border-radius: var(--radius-sm);
+      padding: 24px;
+      border-left: 6px solid var(--accent-orange);
+    }
+
+    .error-card h3 {
+      margin-bottom: 12px;
+      font-size: 1.3rem;
+    }
+
+    .error-card ul {
+      list-style: none;
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    .error-card li {
+      margin-bottom: 8px;
+      padding-left: 24px;
+      position: relative;
+    }
+
+    .error-card li::before {
+      content: "▹";
+      color: var(--accent-orange);
+      position: absolute;
+      left: 0;
+      font-weight: bold;
+    }
+
+    /* ---------- ПРАКТИКА / ТЕСТЫ ---------- */
+    .practice-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 28px;
+    }
+
+    .test-block {
+      background: var(--graphite-light);
+      border-radius: var(--radius-sm);
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .question {
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option {
+      background: #101117;
+      padding: 14px 18px;
+      border-radius: 40px;
+      border: 1px solid #2f3248;
+      transition: 0.15s;
+      font-size: 0.95rem;
+    }
+
+    .option:hover {
+      border-color: var(--accent-orange);
+      background: #1a1c28;
+    }
+
+    .option.correct {
+      background: rgba(46, 232, 110, 0.15);
+      border-color: var(--accent-green);
+      color: var(--accent-green);
+      font-weight: 600;
+    }
+
+    .option.wrong {
+      background: rgba(255, 123, 44, 0.12);
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    .btn-small {
+      background: transparent;
+      border: 1.5px solid var(--accent-orange);
+      color: var(--accent-orange);
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      width: fit-content;
+    }
+
+    .btn-small:hover {
+      background: var(--accent-orange);
+      color: #101117;
+    }
+
+    .download-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .download-link {
+      background: #101117;
+      color: var(--text-light);
+      padding: 12px 22px;
+      border-radius: 40px;
+      text-decoration: none;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      border: 1px solid #31344a;
+    }
+
+    .download-link:hover {
+      border-color: var(--accent-orange);
+      color: var(--accent-orange);
+    }
+
+    /* ---------- ГЛОССАРИЙ ---------- */
+    .glossary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+    }
+
+    .glossary-card {
+      background: var(--graphite-light);
+      padding: 20px;
+      border-radius: 20px;
+      border-bottom: 3px solid var(--accent-green);
+      transition: 0.2s;
+    }
+
+    .glossary-card:hover {
+      background: var(--graphite-card);
+    }
+
+    .glossary-card dt {
+      font-weight: 700;
+      font-size: 1.2rem;
+      color: var(--accent-green);
+      margin-bottom: 6px;
+    }
+
+    .glossary-card dd {
+      color: var(--text-muted);
+      font-size: 0.93rem;
+    }
+
+    /* ---------- КОНТАКТЫ ---------- */
+    .contact-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 36px;
+      background: var(--graphite-light);
+      border-radius: var(--radius);
+      padding: 40px;
+    }
+
+    .contact-item {
+      flex: 1 1 220px;
+    }
+
+    .contact-item h4 {
+      color: var(--accent-orange);
+      margin-bottom: 6px;
+      font-size: 1.1rem;
+    }
+
+    .contact-item p {
+      color: var(--text-muted);
+    }
+
+    .feedback-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex: 2 1 320px;
+    }
+
+    .feedback-form input,
+    .feedback-form textarea {
+      background: #101117;
+      border: 1px solid #31344a;
+      border-radius: 12px;
+      padding: 14px 18px;
+      color: white;
+      font-size: 1rem;
+      resize: vertical;
+    }
+
+    .feedback-form input:focus,
+    .feedback-form textarea:focus {
+      outline: 2px solid var(--accent-orange);
+      border-color: transparent;
+    }
+
+    /* ---------- ФУТЕР ---------- */
+    footer {
+      padding: 32px 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+      border-top: 1px solid rgba(255, 123, 44, 0.1);
+    }
+
+    /* ---------- АДАПТИВ ---------- */
+    @media (max-width: 900px) {
+      .constructor-wrapper {
+        flex-direction: column;
+        padding: 28px;
+      }
+
+      .header-inner {
+        flex-wrap: wrap;
+      }
+
+      .nav-links {
+        display: none;
+        flex-direction: column;
+        gap: 16px;
+        width: 100%;
+        padding: 20px 0 10px;
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .menu-toggle {
+        display: block;
+      }
+
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 0 16px;
+      }
+
+      section {
+        padding: 50px 0;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+      }
+
+      .btn-primary {
+        width: 100%;
+        text-align: center;
+      }
+
+      .contact-box {
+        padding: 24px;
+      }
+
+      .drone-svg-container svg {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+
+    /* SVG стили для интерактивности */
+    .drone-part {
+      cursor: pointer;
+      transition: filter 0.2s;
+    }
+
+    .drone-part:hover {
+      filter: brightness(1.4) drop-shadow(0 0 6px #ff7b2c);
+    }
+
+    .part-label {
+      font-size: 12px;
+      fill: #b4b9d6;
+      pointer-events: none;
+      font-weight: 500;
+      text-anchor: middle;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ХЕДЕР -->
+<header class="site-header">
+  <div class="container header-inner">
+    <div class="logo">
+      <span class="logo-icon"></span>
+      <span>БАС<span style="color:var(--accent-orange);">.</span>про</span>
+    </div>
+    <button class="menu-toggle" id="menuToggle" aria-label="Меню">☰</button>
+    <nav class="nav-links" id="navLinks">
+      <a href="#course">Курс</a>
+      <a href="#constructor">Конструктор</a>
+      <a href="#errors">Разбор полётов</a>
+      <a href="#practice">Практика</a>
+      <a href="#glossary">Глоссарий</a>
+      <a href="#contacts">Контакты</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ПЕРВЫЙ ЭКРАН -->
+  <section class="hero">
+    <div class="container hero-content">
+      <h1>БАС: <span>от первого винта</span> до полёта</h1>
+      <p class="hero-sub">Твой учебный помощник по ремонту и эксплуатации беспилотников. Разбираем устройство, собираем квадрокоптер, учимся диагностировать и не падать. Всё коротко и по делу — как на настоящей практике.</p>
+      <a href="#course" class="btn-primary">Начать обучение →</a>
+    </div>
+  </section>
+
+  <!-- КУРС -->
+  <section id="course" class="container">
+    <h2 class="section-title">Курс: от винта до контроллера</h2>
+    <p class="section-desc">Восемь модулей — от «что такое рама» до «почему коптер уводит в сторону». Каждый блок — с примерами из реальной мастерской.</p>
+    <div class="course-grid">
+      <div class="course-card">
+        <div class="num">01</div>
+        <h3>Устройство БПЛА</h3>
+        <p>Рама, моторы, полётный контроллер, регуляторы оборотов (ESC), аккумуляторы, приёмники. Что за что отвечает.</p>
+        <span class="tag">база</span>
+      </div>
+      <div class="course-card">
+        <div class="num">02</div>
+        <h3>Принципы сборки</h3>
+        <p>Порядок сборки квадрокоптера, компоновка, выбор крепежа, как не перепутать винты и не спалить электронику.</p>
+        <span class="tag">практика</span>
+      </div>
+      <div class="course-card">
+        <div class="num">03</div>
+        <h3>Пайка и электрика</h3>
+        <p>Как паять разъёмы XT60, не перегреть плату, проверить полярность и избежать короткого замыкания.</p>
+        <span class="tag">электрика</span>
+      </div>
+      <div class="course-card">
+        <div class="num">04</div>
+        <h3>Настройка и калибровка</h3>
+        <p>Калибровка акселерометра, компаса, настройка режимов полёта, прошивка полётного контроллера.</p>
+        <span class="tag">софт</span>
+      </div>
+      <div class="course-card">
+        <div class="num">05</div>
+        <h3>Регламентное обслуживание</h3>
+        <p>Чистка моторов, проверка пропеллеров, балансировка, уход за аккумуляторами и хранение.</p>
+        <span class="tag">сервис</span>
+      </div>
+      <div class="course-card">
+        <div class="num">06</div>
+        <h3>Типовые неисправности</h3>
+        <p>Почему коптер не взлетает, дрожит, уводит в сторону — пошаговые чек-листы диагностики.</p>
+        <span class="tag">ремонт</span>
+      </div>
+      <div class="course-card">
+        <div class="num">07</div>
+        <h3>Безопасность и правила</h3>
+        <p>Где можно летать, что делать перед вылетом, как не порезаться винтом и не нарушить закон.</p>
+        <span class="tag">важно</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ВИРТУАЛЬНЫЙ КОНСТРУКТОР -->
+  <section id="constructor" class="container">
+    <h2 class="section-title">Виртуальный конструктор</h2>
+    <p class="section-desc">Собери свой квадрокоптер: выбери компоненты — система покажет совместимость, вес и тягу. Нажми на узел на схеме, чтобы узнать его роль.</p>
+
+    <div class="constructor-wrapper">
+      <!-- Визуал -->
+      <div class="drone-visual">
+        <div class="drone-svg-container">
+          <svg viewBox="0 0 400 350" width="100%" height="auto" style="max-width:400px;">
+            <!-- Лучи -->
+            <line x1="200" y1="170" x2="80" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="320" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="80" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="320" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <!-- Моторы -->
+            <circle cx="80" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="320" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="80" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="320" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+            <!-- Пропеллеры -->
+            <ellipse cx="80" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="320" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="80" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="320" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <!-- Корпус / полётный контроллер -->
+            <rect x="160" y="145" width="80" height="50" rx="12" fill="#ff7b2c" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="fc" />
+            <!-- АКБ -->
+            <rect x="175" y="215" width="50" height="28" rx="8" fill="#b4b9d6" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="battery" />
+            <!-- Подписи -->
+            <text x="80" y="40" class="part-label">Мотор</text>
+            <text x="320" y="40" class="part-label">Мотор</text>
+            <text x="80" y="330" class="part-label">Мотор</text>
+            <text x="320" y="330" class="part-label">Мотор</text>
+            <text x="200" y="130" class="part-label">Полётный контроллер</text>
+            <text x="200" y="270" class="part-label">АКБ</text>
+            <text x="55" y="120" class="part-label" font-size="10">Винт</text>
+            <text x="345" y="120" class="part-label" font-size="10">Винт</text>
+          </svg>
+        </div>
+        <div class="click-hint">👆 Нажми на любой узел — узнаешь его роль</div>
+        <div class="component-info-panel" id="componentInfo">
+          <strong>Выбери узел на схеме</strong>
+          Рама, моторы, полётный контроллер, аккумулятор — клик по детали покажет описание.
+        </div>
+      </div>
+
+      <!-- Настройки -->
+      <div class="configurator-controls">
+        <div class="select-group">
+          <label>Моторы</label>
+          <select id="motorSelect">
+            <option value="2207">2207 2400KV (лёгкие, для 5")</option>
+            <option value="2306">2306 1700KV (тяговитые, для 6")</option>
+            <option value="1404">1404 3800KV (для 3-4", компакт)</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Пропеллеры</label>
+          <select id="propSelect">
+            <option value="5145">5x4.5x3 (три лопасти)</option>
+            <option value="7040">7x4x3 (для 7" рам)</option>
+            <option value="4023">4x2.3x2 (лёгкие, для 4")</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Аккумулятор</label>
+          <select id="batterySelect">
+            <option value="4s1500">4S 1500 mAh (14.8V)</option>
+            <option value="6s1300">6S 1300 mAh (22.2V)</option>
+            <option value="3s2200">3S 2200 mAh (11.1V)</option>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Полётный контроллер</label>
+          <select id="fcSelect">
+            <option value="f7">F7 (быстрый, для 5-7")</option>
+            <option value="f4">F4 (универсал)</option>
+            <option value="mini">Mini (для микро-коптеров)</option>
+          </select>
+        </div>
+
+        <div class="calc-result" id="calcResult">
+          <div class="result-row"><span>Примерный вес:</span> <span id="weightValue">—</span></div>
+          <div class="result-row"><span>Суммарная тяга:</span> <span id="thrustValue">—</span></div>
+          <div class="result-row"><span>Тяга / вес:</span> <span id="twValue">—</span></div>
+          <div class="compat-message" id="compatMessage">Проверяем совместимость...</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- РАЗБОР ПОЛЁТОВ -->
+  <section id="errors" class="container">
+    <h2 class="section-title">Разбор полётов</h2>
+    <p class="section-desc">Типовые ошибки, с которыми сталкивается каждый новичок. Чек-листы для быстрой диагностики.</p>
+    <div class="error-grid">
+      <div class="error-card">
+        <h3>🚁 Не взлетает</h3>
+        <ul>
+          <li>Проверь заряд аккумулятора (ниже 3.5В на банку — не полетит)</li>
+          <li>Убедись, что приёмник связан с пультом (мигает или горит?)</li>
+          <li>Проверь направление вращения моторов — один может быть перевёрнут</li>
+          <li>Калибровка акселерометра — если коптер думает, что он вверх ногами, не взлетит</li>
+        </ul>
+      </div>
+      <div class="error-card">
+        <h3>📳 Дрожит / вибрирует</h3>
+        <ul>
+          <li>Проверь балансировку пропеллеров — сколы и грязь дают вибрацию</li>
+          <li>Ослабшие винты крепления моторов — протяни</li>
+          <li>Слишком высокие PID-коэффициенты (в прошивке) — уменьши</li>
+          <li>Повреждён один из моторов (подшипник) — покрути рукой, послушай шум</li>
+        </ul>
+      </div>
+      <div class="error-card">
+        <h3>↪️ Уводит в сторону</h3>
+        <ul>
+          <li>Дисбаланс веса — проверь, равномерно ли лежит АКБ</li>
+          <li>Один из моторов слабее — сравни температуру после полёта</li>
+          <li>Не откалиброван компас — коптер «теряет» ориентацию</li>
+          <li>Погнута рама или один луч — осмотри геометрию</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРАКТИКА -->
+  <section id="practice" class="container">
+    <h2 class="section-title">Практика и тесты</h2>
+    <p class="section-desc">Проверь себя и скачай памятки для занятий.</p>
+    <div class="practice-grid">
+      <div class="test-block">
+        <div class="question">Что означает аббревиатура «ESC» в квадрокоптере?</div>
+        <div class="options" id="quiz1">
+          <div class="option" data-correct="false">Электронный стабилизатор курса</div>
+          <div class="option" data-correct="true">Регулятор оборотов (Electronic Speed Controller)</div>
+          <div class="option" data-correct="false">Система внешней связи</div>
+        </div>
+        <button class="btn-small" id="checkQuiz1">Проверить</button>
+      </div>
+      <div class="test-block">
+        <div class="question">Какое напряжение у полностью заряженного LiPo-аккумулятора 4S?</div>
+        <div class="options" id="quiz2">
+          <div class="option" data-correct="false">14.8 В</div>
+          <div class="option" data-correct="true">16.8 В</div>
+          <div class="option" data-correct="false">12.6 В</div>
+        </div>
+        <button class="btn-small" id="checkQuiz2">Проверить</button>
+      </div>
+      <div class="test-block">
+        <div class="question">Что нужно сделать перед первым вылетом?</div>
+        <div class="options" id="quiz3">
+          <div class="option" data-correct="false">Просто взлететь и посмотреть</div>
+          <div class="option" data-correct="true">Калибровка, проверка винтов и заряд АКБ</div>
+          <div class="option" data-correct="false">Снять пропеллеры</div>
+        </div>
+        <button class="btn-small" id="checkQuiz3">Проверить</button>
+      </div>
+    </div>
+    <div class="download-links">
+      <a href="#" class="download-link" onclick="alert('Демо-версия. В реальном сайте — PDF-файл.'); return false;">📄 Памятка по пайке XT60</a>
+      <a href="#" class="download-link" onclick="alert('Демо-версия. В реальном сайте — PDF-файл.'); return false;">📋 Чек-лист перед вылетом</a>
+      <a href="#" class="download-link" onclick="alert('Демо-версия. В реальном сайте — PDF-файл.'); return false;">⚙️ Таблица PID-настроек</a>
+    </div>
+  </section>
+
+  <!-- ГЛОССАРИЙ -->
+  <section id="glossary" class="container">
+    <h2 class="section-title">Глоссарий</h2>
+    <p class="section-desc">Термины простым языком — чтобы не теряться на занятиях.</p>
+    <div class="glossary-grid">
+      <div class="glossary-card"><dl><dt>ESC</dt><dd>Регулятор оборотов. Превращает сигнал с полётного контроллера в нужную скорость вращения мотора.</dd></dl></div>
+      <div class="glossary-card"><dl><dt>Полётный контроллер</dt><dd>«Мозг» коптера. Читает датчики, управляет моторами, стабилизирует полёт.</dd></dl></div>
+      <div class="glossary-card"><dl><dt>LiPo</dt><dd>Литий-полимерный аккумулятор. Лёгкий и мощный, но требует осторожности: не разряжать ниже 3.5В на банку.</dd></dl></div>
+      <div class="glossary-card"><dl><dt>KV (мотор)</dt><dd>Показывает, сколько оборотов мотор даёт на 1 вольт без нагрузки. Чем выше KV, тем быстрее крутится, но меньше тяга на низких оборотах.</dd></dl></div>
+      <div class="glossary-card"><dl><dt>Тяга</dt><dd>Сила, с которой пропеллеры тянут коптер вверх. Суммарная тяга должна быть минимум в 2 раза больше веса.</dd></dl></div>
+      <div class="glossary-card"><dl><dt>PID</dt><dd>Коэффициенты настройки стабилизации. Слишком высокие — дрожь, слишком низкие — коптер «плывёт».</dd></dl></div>
+      <div class="glossary-card"><dl><dt>XT60</dt><dd>Разъём для подключения аккумулятора. Паяется только с соблюдением полярности!</dd></dl></div>
+      <div class="glossary-card"><dl><dt>Пропеллер</dt><dd>Винт. Размеры: 5x4.5x3 — диаметр 5", шаг 4.5", 3 лопасти.</dd></dl></div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section id="contacts" class="container">
+    <h2 class="section-title">Контакты и обратная связь</h2>
+    <div class="contact-box">
+      <div class="contact-item">
+        <h4>Мастер производственного обучения</h4>
+        <p>Владимир Александрович Евдокимов</p>
+        <p style="margin-top: 8px;">📞 +7 (914) 654-52-44</p>
+        <p>✉️ ownlock@mail.ru</p>
+      </div>
+      <div class="contact-item">
+        <h4>Расписание консультаций</h4>
+        <p>Вторник, четверг: 16:00 – 18:00</p>
+        <p>Кабинет 7 (мастерские 2 корпуса)</p>
+        <p style="margin-top: 8px;">Также онлайн в MAX</p>
+      </div>
+      <div class="feedback-form">
+        <h4 style="color: var(--accent-orange); margin-bottom: 4px;">Задать вопрос</h4>
+        <input type="text" placeholder="Твоё имя" id="feedbackName">
+        <input type="email" placeholder="Email или MAX" id="feedbackContact">
+        <textarea rows="3" placeholder="Вопрос по сборке, ремонту или настройке..." id="feedbackQuestion"></textarea>
+        <button class="btn-small" id="sendFeedback">Отправить</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p>© 2025 Учебный помощник по БАС. Сделано для студентов, которые хотят летать, а не падать.</p>
+    <p style="margin-top: 6px; font-size: 0.8rem;">Все советы — из практики. Перед реальными полётами не забывай про технику безопасности.</p>
+  </div>
+</footer>
+
+<script>
+  // ---------- Меню-бургер ----------
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => {
+    navLinks.classList.toggle('active');
+  });
+
+  // Закрываем меню при клике по ссылке
+  document.querySelectorAll('.nav-links a').forEach(link => {
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('active');
+    });
+  });
+
+  // ---------- ВИРТУАЛЬНЫЙ КОНСТРУКТОР: ОПИСАНИЯ ДЕТАЛЕЙ ----------
+  const partDescriptions = {
+    frame: {
+      title: 'Рама',
+      text: 'Карбоновая или стеклопластиковая основа. Держит все компоненты, защищает электронику. Чем легче и жёстче — тем лучше. Часто ломается при ударах, поэтому проверяй лучи на трещины.'
+    },
+    motors: {
+      title: 'Моторы (бесколлекторные)',
+      text: 'Создают тягу. Характеристика KV: 2207 2400KV — быстрые, для 5" пропеллеров. 2306 1700KV — тяговитые. При ремонте важно менять мотор на такой же или с близкими параметрами, иначе коптер будет уводить.'
+    },
+    propellers: {
+      title: 'Пропеллеры (винты)',
+      text: 'Бывают 2, 3 и 4 лопасти. Маркировка 5x4.5x3: диаметр 5 дюймов, шаг 4.5, 3 лопасти. Всегда проверяй балансировку — иначе вибрация и дрожь. Сколы недопустимы.'
+    },
+    fc: {
+      title: 'Полётный контроллер',
+      text: '«Мозг» квадрокоптера. Читает гироскоп, акселерометр, управляет ESC. Требует калибровки и настройки PID. При замене проверь совместимость прошивки.'
+    },
+    battery: {
+      title: 'Аккумулятор LiPo',
+      text: 'Питает всё. 4S = 14.8V номинально, 16.8V полностью заряжен. Не разряжай ниже 3.5В на банку. Храни в специальном пакете при 3.8В на банку.'
+    }
+  };
+
+  const componentInfo = document.getElementById('componentInfo');
+
+  document.querySelectorAll('.drone-part').forEach(part => {
+    part.addEventListener('click', function(e) {
+      const partKey = this.dataset.part;
+      if (partKey && partDescriptions[partKey]) {
+        const desc = partDescriptions[partKey];
+        componentInfo.innerHTML = `<strong>${desc.title}</strong>${desc.text}`;
+      }
+    });
+  });
+
+  // ---------- РАСЧЁТ В КОНСТРУКТОРЕ ----------
+  const motorSelect = document.getElementById('motorSelect');
+  const propSelect = document.getElementById('propSelect');
+  const batterySelect = document.getElementById('batterySelect');
+  const fcSelect = document.getElementById('fcSelect');
+  const weightValue = document.getElementById('weightValue');
+  const thrustValue = document.getElementById('thrustValue');
+  const twValue = document.getElementById('twValue');
+  const compatMessage = document.getElementById('compatMessage');
+
+  // Базовые данные (упрощённая модель)
+  const motorData = {
+    '2207': { weight: 32, thrustPerMotor: 1200, kv: 2400, propRec: '5145', voltageRec: '4s1500' },
+    '2306': { weight: 38, thrustPerMotor: 1500, kv: 1700, propRec: '7040', voltageRec: '6s1300' },
+    '1404': { weight: 16, thrustPerMotor: 450, kv: 3800, propRec: '4023', voltageRec: '3s2200' }
+  };
+
+  const propData = {
+    '5145': { weight: 4, thrustFactor: 1.0 },
+    '7040': { weight: 6.5, thrustFactor: 1.25 },
+    '4023': { weight: 2, thrustFactor: 0.6 }
+  };
+
+  const batteryData = {
+    '4s1500': { weight: 180, voltage: 14.8 },
+    '6s1300': { weight: 220, voltage: 22.2 },
+    '3s2200': { weight: 180, voltage: 11.1 }
+  };
+
+  const fcData = {
+    'f7': { weight: 12, compat: ['2207','2306'] },
+    'f4': { weight: 10, compat: ['2207','2306','1404'] },
+    'mini': { weight: 7, compat: ['1404'] }
+  };
+
+  // Вес рамы + доп. (примерно)
+  const frameWeight = 100; // граммы, упрощённо
+
+  function calculate() {
+    const motorKey = motorSelect.value;
+    const propKey = propSelect.value;
+    const batteryKey = batterySelect.value;
+    const fcKey = fcSelect.value;
+
+    const motor = motorData[motorKey];
+    const prop = propData[propKey];
+    const battery = batteryData[batteryKey];
+    const fc = fcData[fcKey];
+
+    // Совместимость
+    let compatText = '';
+    let isCompatible = true;
+
+    if (!fc.compat.includes(motorKey)) {
+      compatText = '⚠️ Полётный контроллер не рекомендован для этих моторов. ';
+      isCompatible = false;
+    }
+    if (motor.propRec !== propKey) {
+      compatText += '⚠️ Пропеллеры не оптимальны для выбранных моторов. ';
+      isCompatible = false;
+    }
+    if (motor.voltageRec !== batteryKey) {
+      compatText += '⚠️ Аккумулятор может не подходить по напряжению. ';
+      isCompatible = false;
+    }
+
+    if (isCompatible) {
+      compatText = '✅ Все компоненты совместимы. Можно собирать!';
+    } else {
+      compatText = compatText.trim() || '❌ Есть несовместимые компоненты.';
+    }
+
+    compatMessage.textContent = compatText;
+    compatMessage.style.color = isCompatible ? 'var(--accent-green)' : 'var(--accent-orange)';
+
+    // Расчёт веса
+    const totalWeight = frameWeight + (motor.weight * 4) + (prop.weight * 4) + battery.weight + fc.weight;
+    const weightKg = totalWeight / 1000;
+    weightValue.textContent = weightKg.toFixed(2) + ' кг';
+
+    // Расчёт тяги (упрощённо: тяга одного мотора * 4 * коэффициент пропеллера)
+    let thrustPerMotor = motor.thrustPerMotor * prop.thrustFactor;
+    const totalThrust = thrustPerMotor * 4; // в граммах
+    const totalThrustKg = totalThrust / 1000;
+    thrustValue.textContent = totalThrustKg.toFixed(2) + ' кг';
+
+    // Тяга/вес
+    const twRatio = totalThrustKg / weightKg;
+    twValue.textContent = twRatio.toFixed(2);
+
+    if (twRatio < 1.5) {
+      twValue.style.color = 'var(--accent-orange)';
+      if (isCompatible) compatMessage.textContent += ' ⚠️ Тяга/вес < 1.5 — коптер будет вялым.';
+    } else {
+      twValue.style.color = 'var(--accent-green)';
+    }
+
+    if (twRatio >= 2) {
+      twValue.style.color = '#2ee86e';
+    }
+  }
+
+  // Слушатели
+  motorSelect.addEventListener('change', calculate);
+  propSelect.addEventListener('change', calculate);
+  batterySelect.addEventListener('change', calculate);
+  fcSelect.addEventListener('change', calculate);
+
+  // Первый расчёт
+  calculate();
+
+  // ---------- ТЕСТЫ ----------
+  function setupQuiz(quizId, buttonId) {
+    const quiz = document.getElementById(quizId);
+    const button = document.getElementById(buttonId);
+    if (!quiz || !button) return;
+
+    const options = quiz.querySelectorAll('.option');
+
+    button.addEventListener('click', () => {
+      // Сброс предыдущих классов
+      options.forEach(opt => opt.classList.remove('correct', 'wrong'));
+
+      let selected = null;
+      options.forEach(opt => {
+        if (opt.classList.contains('selected')) {
+          selected = opt;
+        }
+      });
+
+      if (!selected) {
+        alert('Выбери вариант ответа!');
+        return;
+      }
+
+      options.forEach(opt => {
+        const isCorrect = opt.dataset.correct === 'true';
+        if (opt === selected) {
+          opt.classList.add(isCorrect ? 'correct' : 'wrong');
+        } else if (isCorrect) {
+          opt.classList.add('correct'); // подсветить правильный
+        }
+      });
+    });
+
+    // Выделение выбранного варианта
+    options.forEach(opt => {
+      opt.addEventListener('click', () => {
+        // Снимаем выделение со всех в этой группе
+        options.forEach(o => o.classList.remove('selected'));
+        opt.classList.add('selected');
+        // Визуально — подсветим рамкой (опционально)
+        options.forEach(o => o.style.borderColor = '#2f3248');
+        opt.style.borderColor = 'var(--accent-orange)';
+      });
+    });
+  }
+
+  setupQuiz('quiz1', 'checkQuiz1');
+  setupQuiz('quiz2', 'checkQuiz2');
+  setupQuiz('quiz3', 'checkQuiz3');
+
+  // ---------- ОБРАТНАЯ СВЯЗЬ ----------
+  document.getElementById('sendFeedback').addEventListener('click', function() {
+    const name = document.getElementById('feedbackName').value.trim();
+    const contact = document.getElementById('feedbackContact').value.trim();
+    const question = document.getElementById('feedbackQuestion').value.trim();
+
+    if (!name || !question) {
+      alert('Заполни имя и вопрос — я же должен знать, кому отвечать :)');
+      return;
+    }
+
+    // Демо-ответ
+    alert(`Спасибо, ${name}! Вопрос отправлен мастеру. Ответ придёт на ${contact || 'указанный контакт'} в течение дня.`);
+    // Очистка полей (демо)
+    document.getElementById('feedbackName').value = '';
+    document.getElementById('feedbackContact').value = '';
+    document.getElementById('feedbackQuestion').value = '';
+  });
+</script>
+
+</body>
+</html>
