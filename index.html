@@ -776,95 +776,131 @@
 
   <!-- ВИРТУАЛЬНЫЙ КОНСТРУКТОР -->
   <section id="constructor" class="container">
-    <h2 class="section-title">Виртуальный конструктор</h2>
-    <p class="section-desc">Собери свой квадрокоптер: выбери компоненты — система покажет совместимость, вес и тягу. Нажми на узел на схеме, чтобы узнать его роль.</p>
+  <h2 class="section-title">Виртуальный конструктор</h2>
+  <p class="section-desc">Собери свой квадрокоптер: выбери компоненты — система покажет совместимость, вес и тягу. Нажми на узел на схеме, чтобы узнать его роль.</p>
 
-    <div class="constructor-wrapper">
-      <!-- Визуал -->
-      <div class="drone-visual">
-        <div class="drone-svg-container">
-          <svg viewBox="0 0 400 350" width="100%" height="auto" style="max-width:400px;">
-            <!-- Лучи -->
-            <line x1="200" y1="170" x2="80" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-            <line x1="200" y1="170" x2="320" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-            <line x1="200" y1="170" x2="80" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-            <line x1="200" y1="170" x2="320" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-            <!-- Моторы -->
-            <circle cx="80" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-            <circle cx="320" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-            <circle cx="80" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-            <circle cx="320" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-            <!-- Пропеллеры -->
-            <ellipse cx="80" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-            <ellipse cx="320" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-            <ellipse cx="80" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-            <ellipse cx="320" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-            <!-- Корпус / полётный контроллер -->
-            <rect x="160" y="145" width="80" height="50" rx="12" fill="#ff7b2c" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="fc" />
-            <!-- АКБ -->
-            <rect x="175" y="215" width="50" height="28" rx="8" fill="#b4b9d6" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="battery" />
-            <!-- Подписи -->
-            <text x="80" y="40" class="part-label">Мотор</text>
-            <text x="320" y="40" class="part-label">Мотор</text>
-            <text x="80" y="330" class="part-label">Мотор</text>
-            <text x="320" y="330" class="part-label">Мотор</text>
-            <text x="200" y="130" class="part-label">Полётный контроллер</text>
-            <text x="200" y="270" class="part-label">АКБ</text>
-            <text x="55" y="120" class="part-label" font-size="10">Винт</text>
-            <text x="345" y="120" class="part-label" font-size="10">Винт</text>
-          </svg>
-        </div>
-        <div class="click-hint">👆 Нажми на любой узел — узнаешь его роль</div>
-        <div class="component-info-panel" id="componentInfo">
-          <strong>Выбери узел на схеме</strong>
-          Рама, моторы, полётный контроллер, аккумулятор — клик по детали покажет описание.
-        </div>
+  <div class="constructor-wrapper">
+    <!-- Визуал -->
+    <div class="drone-visual">
+      <div class="drone-svg-container">
+        <svg viewBox="0 0 400 350" width="100%" height="auto" style="max-width:400px;">
+          <!-- Лучи -->
+          <line x1="200" y1="170" x2="80" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+          <line x1="200" y1="170" x2="320" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+          <line x1="200" y1="170" x2="80" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+          <line x1="200" y1="170" x2="320" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+          <!-- Моторы -->
+          <circle cx="80" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+          <circle cx="320" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+          <circle cx="80" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+          <circle cx="320" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
+          <!-- Пропеллеры -->
+          <ellipse cx="80" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+          <ellipse cx="320" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+          <ellipse cx="80" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+          <ellipse cx="320" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+          <!-- Корпус / полётный контроллер -->
+          <rect x="160" y="145" width="80" height="50" rx="12" fill="#ff7b2c" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="fc" />
+          <!-- АКБ -->
+          <rect x="175" y="215" width="50" height="28" rx="8" fill="#b4b9d6" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="battery" />
+          <!-- Подписи -->
+          <text x="80" y="40" class="part-label">Мотор</text>
+          <text x="320" y="40" class="part-label">Мотор</text>
+          <text x="80" y="330" class="part-label">Мотор</text>
+          <text x="320" y="330" class="part-label">Мотор</text>
+          <text x="200" y="130" class="part-label">Полётный контроллер</text>
+          <text x="200" y="270" class="part-label">АКБ</text>
+          <text x="55" y="120" class="part-label" font-size="10">Винт</text>
+          <text x="345" y="120" class="part-label" font-size="10">Винт</text>
+        </svg>
       </div>
-
-      <!-- Настройки -->
-      <div class="configurator-controls">
-        <div class="select-group">
-          <label>Моторы</label>
-          <select id="motorSelect">
-            <option value="2207">2207 2400KV (лёгкие, для 5")</option>
-            <option value="2306">2306 1700KV (тяговитые, для 6")</option>
-            <option value="1404">1404 3800KV (для 3-4", компакт)</option>
-          </select>
-        </div>
-        <div class="select-group">
-          <label>Пропеллеры</label>
-          <select id="propSelect">
-            <option value="5145">5x4.5x3 (три лопасти)</option>
-            <option value="7040">7x4x3 (для 7" рам)</option>
-            <option value="4023">4x2.3x2 (лёгкие, для 4")</option>
-          </select>
-        </div>
-        <div class="select-group">
-          <label>Аккумулятор</label>
-          <select id="batterySelect">
-            <option value="4s1500">4S 1500 mAh (14.8V)</option>
-            <option value="6s1300">6S 1300 mAh (22.2V)</option>
-            <option value="3s2200">3S 2200 mAh (11.1V)</option>
-          </select>
-        </div>
-        <div class="select-group">
-          <label>Полётный контроллер</label>
-          <select id="fcSelect">
-            <option value="f7">F7 (быстрый, для 5-7")</option>
-            <option value="f4">F4 (универсал)</option>
-            <option value="mini">Mini (для микро-коптеров)</option>
-          </select>
-        </div>
-
-        <div class="calc-result" id="calcResult">
-          <div class="result-row"><span>Примерный вес:</span> <span id="weightValue">—</span></div>
-          <div class="result-row"><span>Суммарная тяга:</span> <span id="thrustValue">—</span></div>
-          <div class="result-row"><span>Тяга / вес:</span> <span id="twValue">—</span></div>
-          <div class="compat-message" id="compatMessage">Проверяем совместимость...</div>
-        </div>
+      <div class="click-hint">👆 Нажми на любой узел — узнаешь его роль</div>
+      <div class="component-info-panel" id="componentInfo">
+        <strong>Выбери узел на схеме</strong>
+        Рама, моторы, полётный контроллер, аккумулятор — клик по детали покажет описание.
       </div>
     </div>
-  </section>
+
+    <!-- Настройки -->
+    <div class="configurator-controls">
+      <div class="select-group">
+        <label>Моторы</label>
+        <select id="motorSelect">
+          <optgroup label="Для 5-дюймовых рам">
+            <option value="2207">2207 2400KV (лёгкие, 5")</option>
+            <option value="2208">2208 2200KV (мощные, 5")</option>
+            <option value="2306">2306 2450KV (универсал, 5–6")</option>
+          </optgroup>
+          <optgroup label="Для 6–7-дюймовых рам">
+            <option value="2306_1700">2306 1700KV (тяговитые, 6")</option>
+            <option value="2507">2507 1500KV (для 7")</option>
+            <option value="2812">2812 1100KV (тяжёлые, 7–8")</option>
+          </optgroup>
+          <optgroup label="Для 3–4-дюймовых и микро">
+            <option value="1404">1404 3800KV (для 3–4")</option>
+            <option value="1507">1507 3000KV (лёгкие 4")</option>
+            <option value="1103">1103 8000KV (микро, 2–2.5")</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="select-group">
+        <label>Пропеллеры</label>
+        <select id="propSelect">
+          <optgroup label="5 дюймов">
+            <option value="5145">5x4.5x3 (три лопасти)</option>
+            <option value="5146">5x4.6x4 (четыре лопасти)</option>
+            <option value="5030">5x3x3 (лёгкие, для 4S)</option>
+          </optgroup>
+          <optgroup label="6–7 дюймов">
+            <option value="6030">6x3x3 (для 6")</option>
+            <option value="7040">7x4x3 (для 7")</option>
+            <option value="7050">7x5x3 (тяга, для 7")</option>
+          </optgroup>
+          <optgroup label="3–4 дюйма и микро">
+            <option value="4023">4x2.3x2 (лёгкие, 4")</option>
+            <option value="4025">4x2.5x3 (для 4")</option>
+            <option value="2520">2.5x2x3 (микро)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="select-group">
+        <label>Аккумулятор</label>
+        <select id="batterySelect">
+          <optgroup label="3S">
+            <option value="3s1300">3S 1300 mAh (11.1V)</option>
+            <option value="3s2200">3S 2200 mAh (11.1V)</option>
+          </optgroup>
+          <optgroup label="4S">
+            <option value="4s1500">4S 1500 mAh (14.8V)</option>
+            <option value="4s1800">4S 1800 mAh (14.8V)</option>
+            <option value="4s2200">4S 2200 mAh (14.8V)</option>
+          </optgroup>
+          <optgroup label="6S">
+            <option value="6s1300">6S 1300 mAh (22.2V)</option>
+            <option value="6s1500">6S 1500 mAh (22.2V)</option>
+            <option value="6s2200">6S 2200 mAh (22.2V)</option>
+          </optgroup>
+        </select>
+      </div>
+      <div class="select-group">
+        <label>Полётный контроллер</label>
+        <select id="fcSelect">
+          <option value="f7">F7 (быстрый, для 5–7")</option>
+          <option value="f4">F4 (универсал)</option>
+          <option value="f405">F405 (для тяжёлых рам)</option>
+          <option value="mini">Mini (для микро-коптеров)</option>
+        </select>
+      </div>
+
+      <div class="calc-result" id="calcResult">
+        <div class="result-row"><span>Примерный вес:</span> <span id="weightValue">—</span></div>
+        <div class="result-row"><span>Суммарная тяга:</span> <span id="thrustValue">—</span></div>
+        <div class="result-row"><span>Тяга / вес:</span> <span id="twValue">—</span></div>
+        <div class="compat-message" id="compatMessage">Проверяем совместимость...</div>
+      </div>
+    </div>
+  </div>
+</section>
 
   <!-- РАЗБОР ПОЛЁТОВ -->
   <section id="errors" class="container">
@@ -1054,28 +1090,52 @@
 
   // Базовые данные (упрощённая модель)
   const motorData = {
-    '2207': { weight: 32, thrustPerMotor: 1200, kv: 2400, propRec: '5145', voltageRec: '4s1500' },
-    '2306': { weight: 38, thrustPerMotor: 1500, kv: 1700, propRec: '7040', voltageRec: '6s1300' },
-    '1404': { weight: 16, thrustPerMotor: 450, kv: 3800, propRec: '4023', voltageRec: '3s2200' }
-  };
+  // 5"
+  '2207':      { weight: 32, thrustPerMotor: 1200, propRec: '5145', voltageRec: '4s1500' },
+  '2208':      { weight: 36, thrustPerMotor: 1350, propRec: '5146', voltageRec: '4s1800' },
+  '2306':      { weight: 34, thrustPerMotor: 1280, propRec: '5145', voltageRec: '4s1500' },
+  // 6–7"
+  '2306_1700': { weight: 38, thrustPerMotor: 1500, propRec: '6030', voltageRec: '6s1300' },
+  '2507':      { weight: 46, thrustPerMotor: 1750, propRec: '7040', voltageRec: '6s1500' },
+  '2812':      { weight: 60, thrustPerMotor: 2100, propRec: '7050', voltageRec: '6s2200' },
+  // 3–4" и микро
+  '1404':      { weight: 16, thrustPerMotor: 450,  propRec: '4023', voltageRec: '3s2200' },
+  '1507':      { weight: 20, thrustPerMotor: 600,  propRec: '4025', voltageRec: '4s1500' },
+  '1103':      { weight: 7,  thrustPerMotor: 180,  propRec: '2520', voltageRec: '3s1300' }
+};
 
-  const propData = {
-    '5145': { weight: 4, thrustFactor: 1.0 },
-    '7040': { weight: 6.5, thrustFactor: 1.25 },
-    '4023': { weight: 2, thrustFactor: 0.6 }
-  };
+const propData = {
+  // 5"
+  '5145': { weight: 4,   thrustFactor: 1.0  },
+  '5146': { weight: 4.5, thrustFactor: 1.1  },
+  '5030': { weight: 3,   thrustFactor: 0.85 },
+  // 6–7"
+  '6030': { weight: 5.5, thrustFactor: 1.15 },
+  '7040': { weight: 6.5, thrustFactor: 1.25 },
+  '7050': { weight: 7,   thrustFactor: 1.35 },
+  // 3–4" и микро
+  '4023': { weight: 2,   thrustFactor: 0.6  },
+  '4025': { weight: 2.5, thrustFactor: 0.7  },
+  '2520': { weight: 1,   thrustFactor: 0.35 }
+};
 
-  const batteryData = {
-    '4s1500': { weight: 180, voltage: 14.8 },
-    '6s1300': { weight: 220, voltage: 22.2 },
-    '3s2200': { weight: 180, voltage: 11.1 }
-  };
+const batteryData = {
+  '3s1300': { weight: 110, voltage: 11.1 },
+  '3s2200': { weight: 180, voltage: 11.1 },
+  '4s1500': { weight: 180, voltage: 14.8 },
+  '4s1800': { weight: 210, voltage: 14.8 },
+  '4s2200': { weight: 250, voltage: 14.8 },
+  '6s1300': { weight: 220, voltage: 22.2 },
+  '6s1500': { weight: 250, voltage: 22.2 },
+  '6s2200': { weight: 340, voltage: 22.2 }
+};
 
-  const fcData = {
-    'f7': { weight: 12, compat: ['2207','2306'] },
-    'f4': { weight: 10, compat: ['2207','2306','1404'] },
-    'mini': { weight: 7, compat: ['1404'] }
-  };
+const fcData = {
+  'f7':   { weight: 12, compat: ['2207','2208','2306','2306_1700','2507','2812','1507'] },
+  'f4':   { weight: 10, compat: ['2207','2208','2306','2306_1700','1404','1507','1103'] },
+  'f405': { weight: 14, compat: ['2306_1700','2507','2812','1507'] },
+  'mini': { weight: 7,  compat: ['1404','1103'] }
+};
 
   // Вес рамы + доп. (примерно)
   const frameWeight = 100; // граммы, упрощённо
