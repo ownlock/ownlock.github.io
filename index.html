@@ -14,24 +14,27 @@
     }
 
     :root {
-      --graphite: #1e1f2b;
-      --graphite-light: #2a2c3a;
-      --graphite-card: #31344a;
+      --graphite: #0a2a3b;          /* глубокий морской — база */
+      --graphite-light: #0e3a4f;    /* средняя волна */
+      --graphite-card: #12475f;     /* светлее — карточки */
+      --ocean-deep: #062230;        /* самая глубина */
+      --ocean-surface: #164e63;     /* поверхность волны */
       --accent-orange: #ff7b2c;
       --accent-green: #2ee86e;
-      --text-light: #f0f2fa;
-      --text-muted: #b4b9d6;
-      --border-glow: rgba(255, 123, 44, 0.3);
-      --shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.6);
+      --text-light: #f0f8fc;
+      --text-muted: #a9c4d4;
+      --shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.55);
       --radius: 24px;
       --radius-sm: 16px;
     }
 
     body {
-      background-color: var(--graphite);
+      background: linear-gradient(180deg, #062230 0%, #0a2a3b 40%, #0e3a4f 100%);
+      background-attachment: fixed;
       color: var(--text-light);
       line-height: 1.5;
       -webkit-font-smoothing: antialiased;
+      min-height: 100vh;
     }
 
     h1, h2, h3 {
@@ -52,12 +55,12 @@
 
     /* ---------- ХЕДЕР / НАВИГАЦИЯ ---------- */
     .site-header {
-      background: rgba(30, 31, 43, 0.9);
-      backdrop-filter: blur(12px);
+      background: rgba(10, 42, 59, 0.85);
+      backdrop-filter: blur(14px);
       position: sticky;
       top: 0;
       z-index: 100;
-      border-bottom: 1px solid rgba(255, 123, 44, 0.2);
+      border-bottom: 1px solid rgba(255, 123, 44, 0.25);
     }
 
     .header-inner {
@@ -92,7 +95,7 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%) rotate(-5deg);
-      color: #1e1f2b;
+      color: #0a2a3b;
       font-size: 18px;
       font-weight: bold;
     }
@@ -128,7 +131,9 @@
     /* ---------- ПЕРВЫЙ ЭКРАН ---------- */
     .hero {
       padding: 60px 0 70px;
-      background: radial-gradient(circle at 80% 10%, rgba(255, 123, 44, 0.15), transparent 50%);
+      background: radial-gradient(circle at 80% 10%, rgba(255, 123, 44, 0.18), transparent 45%),
+                  radial-gradient(circle at 20% 90%, rgba(46, 232, 110, 0.10), transparent 50%),
+                  linear-gradient(160deg, #062230 0%, #0e3a4f 100%);
     }
 
     .hero-content {
@@ -159,14 +164,14 @@
 
     .btn-primary {
       background: var(--accent-orange);
-      color: #0f1018;
+      color: #062230;
       padding: 16px 40px;
       border: none;
       border-radius: 60px;
       font-size: 1.2rem;
       font-weight: 700;
       width: fit-content;
-      box-shadow: 0 8px 25px rgba(255, 123, 44, 0.35);
+      box-shadow: 0 8px 25px rgba(255, 123, 44, 0.4);
       letter-spacing: -0.01em;
       transition: transform 0.2s, box-shadow 0.2s;
       text-decoration: none;
@@ -175,13 +180,13 @@
 
     .btn-primary:hover {
       transform: translateY(-3px);
-      box-shadow: 0 18px 30px rgba(255, 123, 44, 0.5);
+      box-shadow: 0 18px 30px rgba(255, 123, 44, 0.55);
     }
 
     /* ---------- ОБЩИЕ СЕКЦИИ ---------- */
     section {
       padding: 70px 0;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
     }
 
     .section-title {
@@ -220,7 +225,7 @@
       border-radius: var(--radius-sm);
       padding: 24px;
       transition: all 0.2s;
-      border: 1px solid rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.06);
       box-shadow: var(--shadow);
     }
 
@@ -233,7 +238,7 @@
     .course-card .num {
       display: inline-block;
       background: var(--accent-orange);
-      color: #1e1f2b;
+      color: #062230;
       font-weight: 800;
       font-size: 1.2rem;
       width: 40px;
@@ -256,13 +261,13 @@
     }
 
     .tag {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.08);
       display: inline-block;
       padding: 4px 12px;
       border-radius: 30px;
       font-size: 0.75rem;
       color: var(--accent-green);
-      border: 1px solid rgba(46, 232, 110, 0.3);
+      border: 1px solid rgba(46, 232, 110, 0.35);
     }
 
     /* ---------- ВИРТУАЛЬНЫЙ КОНСТРУКТОР ---------- */
@@ -274,7 +279,7 @@
       border-radius: var(--radius);
       padding: 40px;
       box-shadow: var(--shadow);
-      border: 1px solid rgba(255, 123, 44, 0.15);
+      border: 1px solid rgba(255, 123, 44, 0.2);
     }
 
     .drone-visual {
@@ -285,7 +290,7 @@
     }
 
     .drone-svg-container {
-      background: #101117;
+      background: #041a24;
       border-radius: 30px;
       padding: 20px;
       display: flex;
@@ -345,9 +350,9 @@
     }
 
     .select-group select {
-      background: #101117;
+      background: #041a24;
       color: white;
-      border: 1px solid #3d405b;
+      border: 1px solid #1c4f66;
       border-radius: 12px;
       padding: 14px 16px;
       font-size: 1rem;
@@ -362,14 +367,14 @@
     }
 
     .calc-result {
-      background: #101117;
+      background: #041a24;
       border-radius: 16px;
       padding: 20px;
       margin-top: 8px;
       display: flex;
       flex-direction: column;
       gap: 12px;
-      border: 1px solid rgba(46, 232, 110, 0.2);
+      border: 1px solid rgba(46, 232, 110, 0.25);
     }
 
     .result-row {
@@ -459,28 +464,28 @@
     }
 
     .option {
-      background: #101117;
+      background: #041a24;
       padding: 14px 18px;
       border-radius: 40px;
-      border: 1px solid #2f3248;
+      border: 1px solid #1c4f66;
       transition: 0.15s;
       font-size: 0.95rem;
     }
 
     .option:hover {
       border-color: var(--accent-orange);
-      background: #1a1c28;
+      background: #0a2a3b;
     }
 
     .option.correct {
-      background: rgba(46, 232, 110, 0.15);
+      background: rgba(46, 232, 110, 0.18);
       border-color: var(--accent-green);
       color: var(--accent-green);
       font-weight: 600;
     }
 
     .option.wrong {
-      background: rgba(255, 123, 44, 0.12);
+      background: rgba(255, 123, 44, 0.14);
       border-color: var(--accent-orange);
       color: var(--accent-orange);
     }
@@ -498,7 +503,7 @@
 
     .btn-small:hover {
       background: var(--accent-orange);
-      color: #101117;
+      color: #041a24;
     }
 
     .download-links {
@@ -509,7 +514,7 @@
     }
 
     .download-link {
-      background: #101117;
+      background: #041a24;
       color: var(--text-light);
       padding: 12px 22px;
       border-radius: 40px;
@@ -518,7 +523,7 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      border: 1px solid #31344a;
+      border: 1px solid #1c4f66;
     }
 
     .download-link:hover {
@@ -590,8 +595,8 @@
 
     .feedback-form input,
     .feedback-form textarea {
-      background: #101117;
-      border: 1px solid #31344a;
+      background: #041a24;
+      border: 1px solid #1c4f66;
       border-radius: 12px;
       padding: 14px 18px;
       color: white;
@@ -611,7 +616,8 @@
       color: var(--text-muted);
       font-size: 0.9rem;
       text-align: center;
-      border-top: 1px solid rgba(255, 123, 44, 0.1);
+      border-top: 1px solid rgba(255, 123, 44, 0.15);
+      background: linear-gradient(180deg, transparent, rgba(6, 34, 48, 0.6));
     }
 
     /* ---------- АДАПТИВ ---------- */
@@ -686,7 +692,7 @@
 
     .part-label {
       font-size: 12px;
-      fill: #b4b9d6;
+      fill: #a9c4d4;
       pointer-events: none;
       font-weight: 500;
       text-anchor: middle;
@@ -776,131 +782,125 @@
 
   <!-- ВИРТУАЛЬНЫЙ КОНСТРУКТОР -->
   <section id="constructor" class="container">
-  <h2 class="section-title">Виртуальный конструктор</h2>
-  <p class="section-desc">Собери свой квадрокоптер: выбери компоненты — система покажет совместимость, вес и тягу. Нажми на узел на схеме, чтобы узнать его роль.</p>
+    <h2 class="section-title">Виртуальный конструктор</h2>
+    <p class="section-desc">Собери свой квадрокоптер: выбери компоненты — система покажет совместимость, вес и тягу. Нажми на узел на схеме, чтобы узнать его роль.</p>
 
-  <div class="constructor-wrapper">
-    <!-- Визуал -->
-    <div class="drone-visual">
-      <div class="drone-svg-container">
-        <svg viewBox="0 0 400 350" width="100%" height="auto" style="max-width:400px;">
-          <!-- Лучи -->
-          <line x1="200" y1="170" x2="80" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-          <line x1="200" y1="170" x2="320" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-          <line x1="200" y1="170" x2="80" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-          <line x1="200" y1="170" x2="320" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
-          <!-- Моторы -->
-          <circle cx="80" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-          <circle cx="320" cy="80" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-          <circle cx="80" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-          <circle cx="320" cy="280" r="24" fill="#2ee86e" stroke="#1a1c28" stroke-width="4" class="drone-part" data-part="motors" />
-          <!-- Пропеллеры -->
-          <ellipse cx="80" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-          <ellipse cx="320" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-          <ellipse cx="80" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-          <ellipse cx="320" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
-          <!-- Корпус / полётный контроллер -->
-          <rect x="160" y="145" width="80" height="50" rx="12" fill="#ff7b2c" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="fc" />
-          <!-- АКБ -->
-          <rect x="175" y="215" width="50" height="28" rx="8" fill="#b4b9d6" stroke="#1a1c28" stroke-width="3" class="drone-part" data-part="battery" />
-          <!-- Подписи -->
-          <text x="80" y="40" class="part-label">Мотор</text>
-          <text x="320" y="40" class="part-label">Мотор</text>
-          <text x="80" y="330" class="part-label">Мотор</text>
-          <text x="320" y="330" class="part-label">Мотор</text>
-          <text x="200" y="130" class="part-label">Полётный контроллер</text>
-          <text x="200" y="270" class="part-label">АКБ</text>
-          <text x="55" y="120" class="part-label" font-size="10">Винт</text>
-          <text x="345" y="120" class="part-label" font-size="10">Винт</text>
-        </svg>
+    <div class="constructor-wrapper">
+      <!-- Визуал -->
+      <div class="drone-visual">
+        <div class="drone-svg-container">
+          <svg viewBox="0 0 400 350" width="100%" height="auto" style="max-width:400px;">
+            <line x1="200" y1="170" x2="80" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="320" y2="80" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="80" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <line x1="200" y1="170" x2="320" y2="280" stroke="#ff7b2c" stroke-width="6" stroke-linecap="round" class="drone-part" data-part="frame" />
+            <circle cx="80" cy="80" r="24" fill="#2ee86e" stroke="#041a24" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="320" cy="80" r="24" fill="#2ee86e" stroke="#041a24" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="80" cy="280" r="24" fill="#2ee86e" stroke="#041a24" stroke-width="4" class="drone-part" data-part="motors" />
+            <circle cx="320" cy="280" r="24" fill="#2ee86e" stroke="#041a24" stroke-width="4" class="drone-part" data-part="motors" />
+            <ellipse cx="80" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="320" cy="80" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="80" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <ellipse cx="320" cy="280" rx="36" ry="12" fill="none" stroke="#ff7b2c" stroke-width="3" class="drone-part" data-part="propellers" />
+            <rect x="160" y="145" width="80" height="50" rx="12" fill="#ff7b2c" stroke="#041a24" stroke-width="3" class="drone-part" data-part="fc" />
+            <rect x="175" y="215" width="50" height="28" rx="8" fill="#a9c4d4" stroke="#041a24" stroke-width="3" class="drone-part" data-part="battery" />
+            <text x="80" y="40" class="part-label">Мотор</text>
+            <text x="320" y="40" class="part-label">Мотор</text>
+            <text x="80" y="330" class="part-label">Мотор</text>
+            <text x="320" y="330" class="part-label">Мотор</text>
+            <text x="200" y="130" class="part-label">Полётный контроллер</text>
+            <text x="200" y="270" class="part-label">АКБ</text>
+            <text x="55" y="120" class="part-label" font-size="10">Винт</text>
+            <text x="345" y="120" class="part-label" font-size="10">Винт</text>
+          </svg>
+        </div>
+        <div class="click-hint">👆 Нажми на любой узел — узнаешь его роль</div>
+        <div class="component-info-panel" id="componentInfo">
+          <strong>Выбери узел на схеме</strong>
+          Рама, моторы, полётный контроллер, аккумулятор — клик по детали покажет описание.
+        </div>
       </div>
-      <div class="click-hint">👆 Нажми на любой узел — узнаешь его роль</div>
-      <div class="component-info-panel" id="componentInfo">
-        <strong>Выбери узел на схеме</strong>
-        Рама, моторы, полётный контроллер, аккумулятор — клик по детали покажет описание.
+
+      <!-- Настройки -->
+      <div class="configurator-controls">
+        <div class="select-group">
+          <label>Моторы</label>
+          <select id="motorSelect">
+            <optgroup label="Для 5-дюймовых рам">
+              <option value="2207">2207 2400KV (лёгкие, 5")</option>
+              <option value="2208">2208 2200KV (мощные, 5")</option>
+              <option value="2306">2306 2450KV (универсал, 5–6")</option>
+            </optgroup>
+            <optgroup label="Для 6–7-дюймовых рам">
+              <option value="2306_1700">2306 1700KV (тяговитые, 6")</option>
+              <option value="2507">2507 1500KV (для 7")</option>
+              <option value="2812">2812 1100KV (тяжёлые, 7–8")</option>
+            </optgroup>
+            <optgroup label="Для 3–4-дюймовых и микро">
+              <option value="1404">1404 3800KV (для 3–4")</option>
+              <option value="1507">1507 3000KV (лёгкие 4")</option>
+              <option value="1103">1103 8000KV (микро, 2–2.5")</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Пропеллеры</label>
+          <select id="propSelect">
+            <optgroup label="5 дюймов">
+              <option value="5145">5x4.5x3 (три лопасти)</option>
+              <option value="5146">5x4.6x4 (четыре лопасти)</option>
+              <option value="5030">5x3x3 (лёгкие, для 4S)</option>
+            </optgroup>
+            <optgroup label="6–7 дюймов">
+              <option value="6030">6x3x3 (для 6")</option>
+              <option value="7040">7x4x3 (для 7")</option>
+              <option value="7050">7x5x3 (тяга, для 7")</option>
+            </optgroup>
+            <optgroup label="3–4 дюйма и микро">
+              <option value="4023">4x2.3x2 (лёгкие, 4")</option>
+              <option value="4025">4x2.5x3 (для 4")</option>
+              <option value="2520">2.5x2x3 (микро)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Аккумулятор</label>
+          <select id="batterySelect">
+            <optgroup label="3S">
+              <option value="3s1300">3S 1300 mAh (11.1V)</option>
+              <option value="3s2200">3S 2200 mAh (11.1V)</option>
+            </optgroup>
+            <optgroup label="4S">
+              <option value="4s1500">4S 1500 mAh (14.8V)</option>
+              <option value="4s1800">4S 1800 mAh (14.8V)</option>
+              <option value="4s2200">4S 2200 mAh (14.8V)</option>
+            </optgroup>
+            <optgroup label="6S">
+              <option value="6s1300">6S 1300 mAh (22.2V)</option>
+              <option value="6s1500">6S 1500 mAh (22.2V)</option>
+              <option value="6s2200">6S 2200 mAh (22.2V)</option>
+            </optgroup>
+          </select>
+        </div>
+        <div class="select-group">
+          <label>Полётный контроллер</label>
+          <select id="fcSelect">
+            <option value="f7">F7 (быстрый, для 5–7")</option>
+            <option value="f4">F4 (универсал)</option>
+            <option value="f405">F405 (для тяжёлых рам)</option>
+            <option value="mini">Mini (для микро-коптеров)</option>
+          </select>
+        </div>
+
+        <div class="calc-result" id="calcResult">
+          <div class="result-row"><span>Примерный вес:</span> <span id="weightValue">—</span></div>
+          <div class="result-row"><span>Суммарная тяга:</span> <span id="thrustValue">—</span></div>
+          <div class="result-row"><span>Тяга / вес:</span> <span id="twValue">—</span></div>
+          <div class="compat-message" id="compatMessage">Проверяем совместимость...</div>
+        </div>
       </div>
     </div>
-
-    <!-- Настройки -->
-    <div class="configurator-controls">
-      <div class="select-group">
-        <label>Моторы</label>
-        <select id="motorSelect">
-          <optgroup label="Для 5-дюймовых рам">
-            <option value="2207">2207 2400KV (лёгкие, 5")</option>
-            <option value="2208">2208 2200KV (мощные, 5")</option>
-            <option value="2306">2306 2450KV (универсал, 5–6")</option>
-          </optgroup>
-          <optgroup label="Для 6–7-дюймовых рам">
-            <option value="2306_1700">2306 1700KV (тяговитые, 6")</option>
-            <option value="2507">2507 1500KV (для 7")</option>
-            <option value="2812">2812 1100KV (тяжёлые, 7–8")</option>
-          </optgroup>
-          <optgroup label="Для 3–4-дюймовых и микро">
-            <option value="1404">1404 3800KV (для 3–4")</option>
-            <option value="1507">1507 3000KV (лёгкие 4")</option>
-            <option value="1103">1103 8000KV (микро, 2–2.5")</option>
-          </optgroup>
-        </select>
-      </div>
-      <div class="select-group">
-        <label>Пропеллеры</label>
-        <select id="propSelect">
-          <optgroup label="5 дюймов">
-            <option value="5145">5x4.5x3 (три лопасти)</option>
-            <option value="5146">5x4.6x4 (четыре лопасти)</option>
-            <option value="5030">5x3x3 (лёгкие, для 4S)</option>
-          </optgroup>
-          <optgroup label="6–7 дюймов">
-            <option value="6030">6x3x3 (для 6")</option>
-            <option value="7040">7x4x3 (для 7")</option>
-            <option value="7050">7x5x3 (тяга, для 7")</option>
-          </optgroup>
-          <optgroup label="3–4 дюйма и микро">
-            <option value="4023">4x2.3x2 (лёгкие, 4")</option>
-            <option value="4025">4x2.5x3 (для 4")</option>
-            <option value="2520">2.5x2x3 (микро)</option>
-          </optgroup>
-        </select>
-      </div>
-      <div class="select-group">
-        <label>Аккумулятор</label>
-        <select id="batterySelect">
-          <optgroup label="3S">
-            <option value="3s1300">3S 1300 mAh (11.1V)</option>
-            <option value="3s2200">3S 2200 mAh (11.1V)</option>
-          </optgroup>
-          <optgroup label="4S">
-            <option value="4s1500">4S 1500 mAh (14.8V)</option>
-            <option value="4s1800">4S 1800 mAh (14.8V)</option>
-            <option value="4s2200">4S 2200 mAh (14.8V)</option>
-          </optgroup>
-          <optgroup label="6S">
-            <option value="6s1300">6S 1300 mAh (22.2V)</option>
-            <option value="6s1500">6S 1500 mAh (22.2V)</option>
-            <option value="6s2200">6S 2200 mAh (22.2V)</option>
-          </optgroup>
-        </select>
-      </div>
-      <div class="select-group">
-        <label>Полётный контроллер</label>
-        <select id="fcSelect">
-          <option value="f7">F7 (быстрый, для 5–7")</option>
-          <option value="f4">F4 (универсал)</option>
-          <option value="f405">F405 (для тяжёлых рам)</option>
-          <option value="mini">Mini (для микро-коптеров)</option>
-        </select>
-      </div>
-
-      <div class="calc-result" id="calcResult">
-        <div class="result-row"><span>Примерный вес:</span> <span id="weightValue">—</span></div>
-        <div class="result-row"><span>Суммарная тяга:</span> <span id="thrustValue">—</span></div>
-        <div class="result-row"><span>Тяга / вес:</span> <span id="twValue">—</span></div>
-        <div class="compat-message" id="compatMessage">Проверяем совместимость...</div>
-      </div>
-    </div>
-  </div>
-</section>
+  </section>
 
   <!-- РАЗБОР ПОЛЁТОВ -->
   <section id="errors" class="container">
@@ -971,9 +971,9 @@
       </div>
     </div>
     <div class="download-links">
-      <a href="pamyatka_xt60.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">📄 Памятка по пайке XT60</a>
-      <a href="cheklist_before_flight.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">📋 Чек-лист перед вылетом</a>
-      <a href="pid_table.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">⚙️ Таблица PID-настроек</a>
+      <a href="pamyatka_xt60.pdf" class="download-link" download>📄 Памятка по пайке XT60</a>
+      <a href="cheklist_pered_viletom.pdf" class="download-link" download>📋 Чек-лист перед вылетом</a>
+      <a href="tablitsa_pid.pdf" class="download-link" download>⚙️ Таблица PID-настроек</a>
     </div>
   </section>
 
@@ -1005,7 +1005,7 @@
       </div>
       <div class="contact-item">
         <h4>Расписание консультаций</h4>
-        <p>Вторник, четверг: 14:00 – 16:30</p>
+        <p>Вторник, четверг: 16:00 – 18:00</p>
         <p>Кабинет 7 (мастерские 2 корпуса)</p>
         <p style="margin-top: 8px;">Также онлайн в MAX</p>
       </div>
@@ -1035,7 +1035,6 @@
     navLinks.classList.toggle('active');
   });
 
-  // Закрываем меню при клике по ссылке
   document.querySelectorAll('.nav-links a').forEach(link => {
     link.addEventListener('click', () => {
       navLinks.classList.remove('active');
@@ -1069,7 +1068,7 @@
   const componentInfo = document.getElementById('componentInfo');
 
   document.querySelectorAll('.drone-part').forEach(part => {
-    part.addEventListener('click', function(e) {
+    part.addEventListener('click', function() {
       const partKey = this.dataset.part;
       if (partKey && partDescriptions[partKey]) {
         const desc = partDescriptions[partKey];
@@ -1088,57 +1087,52 @@
   const twValue = document.getElementById('twValue');
   const compatMessage = document.getElementById('compatMessage');
 
-  // Базовые данные (упрощённая модель)
   const motorData = {
-  // 5"
-  '2207':      { weight: 32, thrustPerMotor: 1200, propRec: '5145', voltageRec: '4s1500' },
-  '2208':      { weight: 36, thrustPerMotor: 1350, propRec: '5146', voltageRec: '4s1800' },
-  '2306':      { weight: 34, thrustPerMotor: 1280, propRec: '5145', voltageRec: '4s1500' },
-  // 6–7"
-  '2306_1700': { weight: 38, thrustPerMotor: 1500, propRec: '6030', voltageRec: '6s1300' },
-  '2507':      { weight: 46, thrustPerMotor: 1750, propRec: '7040', voltageRec: '6s1500' },
-  '2812':      { weight: 60, thrustPerMotor: 2100, propRec: '7050', voltageRec: '6s2200' },
-  // 3–4" и микро
-  '1404':      { weight: 16, thrustPerMotor: 450,  propRec: '4023', voltageRec: '3s2200' },
-  '1507':      { weight: 20, thrustPerMotor: 600,  propRec: '4025', voltageRec: '4s1500' },
-  '1103':      { weight: 7,  thrustPerMotor: 180,  propRec: '2520', voltageRec: '3s1300' }
-};
+    // 5"
+    '2207':      { weight: 32, thrustPerMotor: 1200, propRec: '5145', voltageRec: '4s1500' },
+    '2208':      { weight: 36, thrustPerMotor: 1350, propRec: '5146', voltageRec: '4s1800' },
+    '2306':      { weight: 34, thrustPerMotor: 1280, propRec: '5145', voltageRec: '4s1500' },
+    // 6–7"
+    '2306_1700': { weight: 38, thrustPerMotor: 1500, propRec: '6030', voltageRec: '6s1300' },
+    '2507':      { weight: 46, thrustPerMotor: 1750, propRec: '7040', voltageRec: '6s1500' },
+    '2812':      { weight: 60, thrustPerMotor: 2100, propRec: '7050', voltageRec: '6s2200' },
+    // 3–4" и микро
+    '1404':      { weight: 16, thrustPerMotor: 450,  propRec: '4023', voltageRec: '3s2200' },
+    '1507':      { weight: 20, thrustPerMotor: 600,  propRec: '4025', voltageRec: '4s1500' },
+    '1103':      { weight: 7,  thrustPerMotor: 180,  propRec: '2520', voltageRec: '3s1300' }
+  };
 
-const propData = {
-  // 5"
-  '5145': { weight: 4,   thrustFactor: 1.0  },
-  '5146': { weight: 4.5, thrustFactor: 1.1  },
-  '5030': { weight: 3,   thrustFactor: 0.85 },
-  // 6–7"
-  '6030': { weight: 5.5, thrustFactor: 1.15 },
-  '7040': { weight: 6.5, thrustFactor: 1.25 },
-  '7050': { weight: 7,   thrustFactor: 1.35 },
-  // 3–4" и микро
-  '4023': { weight: 2,   thrustFactor: 0.6  },
-  '4025': { weight: 2.5, thrustFactor: 0.7  },
-  '2520': { weight: 1,   thrustFactor: 0.35 }
-};
+  const propData = {
+    '5145': { weight: 4,   thrustFactor: 1.0  },
+    '5146': { weight: 4.5, thrustFactor: 1.1  },
+    '5030': { weight: 3,   thrustFactor: 0.85 },
+    '6030': { weight: 5.5, thrustFactor: 1.15 },
+    '7040': { weight: 6.5, thrustFactor: 1.25 },
+    '7050': { weight: 7,   thrustFactor: 1.35 },
+    '4023': { weight: 2,   thrustFactor: 0.6  },
+    '4025': { weight: 2.5, thrustFactor: 0.7  },
+    '2520': { weight: 1,   thrustFactor: 0.35 }
+  };
 
-const batteryData = {
-  '3s1300': { weight: 110, voltage: 11.1 },
-  '3s2200': { weight: 180, voltage: 11.1 },
-  '4s1500': { weight: 180, voltage: 14.8 },
-  '4s1800': { weight: 210, voltage: 14.8 },
-  '4s2200': { weight: 250, voltage: 14.8 },
-  '6s1300': { weight: 220, voltage: 22.2 },
-  '6s1500': { weight: 250, voltage: 22.2 },
-  '6s2200': { weight: 340, voltage: 22.2 }
-};
+  const batteryData = {
+    '3s1300': { weight: 110, voltage: 11.1 },
+    '3s2200': { weight: 180, voltage: 11.1 },
+    '4s1500': { weight: 180, voltage: 14.8 },
+    '4s1800': { weight: 210, voltage: 14.8 },
+    '4s2200': { weight: 250, voltage: 14.8 },
+    '6s1300': { weight: 220, voltage: 22.2 },
+    '6s1500': { weight: 250, voltage: 22.2 },
+    '6s2200': { weight: 340, voltage: 22.2 }
+  };
 
-const fcData = {
-  'f7':   { weight: 12, compat: ['2207','2208','2306','2306_1700','2507','2812','1507'] },
-  'f4':   { weight: 10, compat: ['2207','2208','2306','2306_1700','1404','1507','1103'] },
-  'f405': { weight: 14, compat: ['2306_1700','2507','2812','1507'] },
-  'mini': { weight: 7,  compat: ['1404','1103'] }
-};
+  const fcData = {
+    'f7':   { weight: 12, compat: ['2207','2208','2306','2306_1700','2507','2812','1507'] },
+    'f4':   { weight: 10, compat: ['2207','2208','2306','2306_1700','1404','1507','1103'] },
+    'f405': { weight: 14, compat: ['2306_1700','2507','2812','1507'] },
+    'mini': { weight: 7,  compat: ['1404','1103'] }
+  };
 
-  // Вес рамы + доп. (примерно)
-  const frameWeight = 100; // граммы, упрощённо
+  const frameWeight = 100;
 
   function calculate() {
     const motorKey = motorSelect.value;
@@ -1151,7 +1145,6 @@ const fcData = {
     const battery = batteryData[batteryKey];
     const fc = fcData[fcKey];
 
-    // Совместимость
     let compatText = '';
     let isCompatible = true;
 
@@ -1177,18 +1170,15 @@ const fcData = {
     compatMessage.textContent = compatText;
     compatMessage.style.color = isCompatible ? 'var(--accent-green)' : 'var(--accent-orange)';
 
-    // Расчёт веса
     const totalWeight = frameWeight + (motor.weight * 4) + (prop.weight * 4) + battery.weight + fc.weight;
     const weightKg = totalWeight / 1000;
     weightValue.textContent = weightKg.toFixed(2) + ' кг';
 
-    // Расчёт тяги (упрощённо: тяга одного мотора * 4 * коэффициент пропеллера)
-    let thrustPerMotor = motor.thrustPerMotor * prop.thrustFactor;
-    const totalThrust = thrustPerMotor * 4; // в граммах
+    const thrustPerMotor = motor.thrustPerMotor * prop.thrustFactor;
+    const totalThrust = thrustPerMotor * 4;
     const totalThrustKg = totalThrust / 1000;
     thrustValue.textContent = totalThrustKg.toFixed(2) + ' кг';
 
-    // Тяга/вес
     const twRatio = totalThrustKg / weightKg;
     twValue.textContent = twRatio.toFixed(2);
 
@@ -1204,13 +1194,11 @@ const fcData = {
     }
   }
 
-  // Слушатели
   motorSelect.addEventListener('change', calculate);
   propSelect.addEventListener('change', calculate);
   batterySelect.addEventListener('change', calculate);
   fcSelect.addEventListener('change', calculate);
 
-  // Первый расчёт
   calculate();
 
   // ---------- ТЕСТЫ ----------
@@ -1222,14 +1210,11 @@ const fcData = {
     const options = quiz.querySelectorAll('.option');
 
     button.addEventListener('click', () => {
-      // Сброс предыдущих классов
       options.forEach(opt => opt.classList.remove('correct', 'wrong'));
 
       let selected = null;
       options.forEach(opt => {
-        if (opt.classList.contains('selected')) {
-          selected = opt;
-        }
+        if (opt.classList.contains('selected')) selected = opt;
       });
 
       if (!selected) {
@@ -1242,19 +1227,18 @@ const fcData = {
         if (opt === selected) {
           opt.classList.add(isCorrect ? 'correct' : 'wrong');
         } else if (isCorrect) {
-          opt.classList.add('correct'); // подсветить правильный
+          opt.classList.add('correct');
         }
       });
     });
 
-    // Выделение выбранного варианта
     options.forEach(opt => {
       opt.addEventListener('click', () => {
-        // Снимаем выделение со всех в этой группе
-        options.forEach(o => o.classList.remove('selected'));
+        options.forEach(o => {
+          o.classList.remove('selected');
+          o.style.borderColor = '#1c4f66';
+        });
         opt.classList.add('selected');
-        // Визуально — подсветим рамкой (опционально)
-        options.forEach(o => o.style.borderColor = '#2f3248');
         opt.style.borderColor = 'var(--accent-orange)';
       });
     });
@@ -1275,9 +1259,7 @@ const fcData = {
       return;
     }
 
-    // Демо-ответ
     alert(`Спасибо, ${name}! Вопрос отправлен мастеру. Ответ придёт на ${contact || 'указанный контакт'} в течение дня.`);
-    // Очистка полей (демо)
     document.getElementById('feedbackName').value = '';
     document.getElementById('feedbackContact').value = '';
     document.getElementById('feedbackQuestion').value = '';
