@@ -721,7 +721,8 @@
       .drone-svg-container svg {
         max-width: 100%;
         height: auto;
-      }
+        }
+    }
     
     /* ---------- ДОСТИЖЕНИЯ ---------- */
     .achievements-upload {
@@ -1260,6 +1261,7 @@
         <input type="email" placeholder="Email или MAX" id="feedbackContact">
         <textarea rows="3" placeholder="Вопрос по сборке, ремонту или настройке..." id="feedbackQuestion"></textarea>
         <button class="btn-small" id="sendFeedback">Отправить</button>
+        <a href="mailto:ownlock@mail.ru" style="display: inline-block; padding: 12px 28px; background: var(--accent-orange); color: #041a24; text-decoration: none; border-radius: 40px; font-weight: 700; margin-top: 8px;">✉️ Написать мастеру</a>
       </div>
     </div>
   </section>
@@ -1525,15 +1527,7 @@
   setupQuiz('quiz2', 'checkQuiz2');
   setupQuiz('quiz3', 'checkQuiz3');
 
-  // ============================================================
-  // ОБРАТНАЯ СВЯЗЬ
-  // ============================================================
-  <section style="padding: 40px 20px; text-align: center;">
-  <h2 style="color: #fff;">Есть вопрос? Напишите </h2>
-  <a href="mailto:ownlock@mail.ru" style="display: inline-block; padding: 15px 40px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1.1em;">✉️ Написать </a>
-</section>
-
-  // ============================================================
+   // ============================================================
   // ДОСТИЖЕНИЯ — загрузка PDF + миниатюры первой страницы
   // ============================================================
   (function initAchievements() {
