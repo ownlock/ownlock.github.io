@@ -722,6 +722,161 @@
         max-width: 100%;
         height: auto;
       }
+    
+    /* ---------- ДОСТИЖЕНИЯ ---------- */
+    .achievements-upload {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 32px;
+      padding: 20px 24px;
+      background: var(--graphite-light);
+      border-radius: var(--radius-sm);
+      border: 1px dashed rgba(255, 123, 44, 0.45);
+    }
+
+    .achievements-upload label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 24px;
+      background: var(--accent-orange);
+      color: #041a24;
+      font-weight: 700;
+      border-radius: 60px;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      font-size: 0.95rem;
+    }
+
+    .achievements-upload label:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 22px rgba(255, 123, 44, 0.45);
+    }
+
+    .achievements-upload input[type="file"] {
+      display: none;
+    }
+
+    .achievements-upload .hint {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .achievements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px;
+    }
+
+    .achievement-card {
+      position: relative;
+      background: var(--graphite-light);
+      border-radius: var(--radius-sm);
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+      cursor: pointer;
+    }
+
+    .achievement-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent-orange);
+      background: var(--graphite-card);
+    }
+
+    .achievement-card .pdf-thumb {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #041a24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+
+    .achievement-card .pdf-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .achievement-card .pdf-thumb .pdf-badge-corner {
+      position: absolute;
+      top: 6px;
+      left: 6px;
+      background: var(--accent-orange);
+      color: #041a24;
+      font-size: 0.65rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.05em;
+      z-index: 2;
+    }
+
+    .achievement-card .pdf-thumb .loading-spinner {
+      color: var(--text-muted);
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .achievement-card .pdf-name {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-light);
+      word-break: break-word;
+      line-height: 1.3;
+      max-height: 3.4em;
+      overflow: hidden;
+    }
+
+    .achievement-card .pdf-size {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .achievement-card .remove-btn {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 123, 44, 0.15);
+      color: var(--accent-orange);
+      font-size: 1rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, color 0.2s;
+      z-index: 3;
+    }
+
+    .achievement-card .remove-btn:hover {
+      background: var(--accent-orange);
+      color: #041a24;
+    }
+
+    .achievements-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border: 1px dashed rgba(169, 196, 212, 0.25);
+      border-radius: var(--radius-sm);
     }
 
     /* SVG стили для интерактивности */
@@ -759,6 +914,7 @@
       <a href="#errors">Разбор полётов</a>
       <a href="#practice">Практика</a>
       <a href="#glossary">Глоссарий</a>
+      <a href="#achievements">Достижения</a>
       <a href="#contacts">Контакты</a>
     </nav>
   </div>
@@ -1046,6 +1202,23 @@
       <a href="pamyatka_xt60.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">📄 Памятка по пайке XT60</a>
       <a href="cheklist_before_flight.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">📋 Чек-лист перед вылетом</a>
       <a href="pid_table.pdf" download class="btn" style="display: inline-block; padding: 10px 20px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 5px; margin: 5px;">⚙️ Таблица PID-настроек</a>
+    </div>
+  </section>
+  <!-- ДОСТИЖЕНИЯ -->
+  <section id="achievements" class="container">
+    <h2 class="section-title">Достижения</h2>
+    <p class="section-desc">Здесь собираются твои грамоты, сертификаты и зачётные листы. Загрузи PDF — он появится карточкой с миниатюрой первой страницы. Файлы хранятся в браузере и не пропадают после перезагрузки.</p>
+
+    <div class="achievements-upload">
+      <label for="achievementFile">
+        📎 Загрузить PDF
+        <input type="file" id="achievementFile" accept="application/pdf,.pdf" multiple>
+      </label>
+      <span class="hint" id="achievementsHint">Можно выбрать несколько файлов сразу. Максимум ~4.5 МБ на файл.</span>
+    </div>
+
+    <div class="achievements-grid" id="achievementsGrid">
+      <div class="achievements-empty">Пока пусто. Загрузи первый PDF — и он появится здесь.</div>
     </div>
   </section>
 
@@ -1360,6 +1533,234 @@
   <a href="mailto:ownlock@mail.ru" style="display: inline-block; padding: 15px 40px; background-color: #ff9f1c; color: #000; text-decoration: none; border-radius: 8px; font-weight: bold; font-size: 1.1em;">✉️ Написать </a>
 </section>
 
+  // ============================================================
+  // ДОСТИЖЕНИЯ — загрузка PDF + миниатюры первой страницы
+  // ============================================================
+  (function initAchievements() {
+    const STORAGE_KEY = 'bas_achievements_v2';
+    const MAX_SIZE = 4.5 * 1024 * 1024;
+    const THUMB_MAX_WIDTH = 240;
+
+    const fileInput = document.getElementById('achievementFile');
+    const grid = document.getElementById('achievementsGrid');
+    const hint = document.getElementById('achievementsHint');
+
+    if (!fileInput || !grid) return;
+
+    // -------- Ленивая загрузка pdf.js --------
+    let pdfjsPromise = null;
+    function loadPdfJs() {
+      if (pdfjsPromise) return pdfjsPromise;
+      pdfjsPromise = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js';
+        script.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            'https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        };
+        script.onerror = () => reject(new Error('Не удалось загрузить pdf.js'));
+        document.head.appendChild(script);
+      });
+      return pdfjsPromise;
+    }
+
+    // -------- Рендер первой страницы в JPEG --------
+    async function renderThumbnail(dataUrl) {
+      try {
+        const pdfjsLib = await loadPdfJs();
+        const loadingTask = pdfjsLib.getDocument({ data: dataUrlToUint8Array(dataUrl) });
+        const pdf = await loadingTask.promise;
+        const page = await pdf.getPage(1);
+
+        const viewport = page.getViewport({ scale: 1 });
+        const scale = THUMB_MAX_WIDTH / viewport.width;
+        const scaledViewport = page.getViewport({ scale });
+
+        const canvas = document.createElement('canvas');
+        canvas.width = scaledViewport.width;
+        canvas.height = scaledViewport.height;
+        const ctx = canvas.getContext('2d');
+
+        await page.render({ canvasContext: ctx, viewport: scaledViewport }).promise;
+        return canvas.toDataURL('image/jpeg', 0.75);
+      } catch (err) {
+        console.warn('Не удалось построить миниатюру:', err);
+        return null;
+      }
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const base64 = dataUrl.split(',')[1];
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    // -------- Хранилище --------
+    function loadItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) { return []; }
+    }
+
+    function saveItems(items) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+        return true;
+      } catch (e) {
+        alert('Не удалось сохранить: превышен лимит хранилища (~5 МБ). Удали лишние файлы.');
+        return false;
+      }
+    }
+
+    function formatSize(bytes) {
+      if (bytes < 1024) return bytes + ' Б';
+      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + ' КБ';
+      return (bytes / (1024 * 1024)).toFixed(2) + ' МБ';
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, (c) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[c]));
+    }
+
+    // -------- Отрисовка галереи --------
+    function render() {
+      const items = loadItems();
+      grid.innerHTML = '';
+
+      if (items.length === 0) {
+        const empty = document.createElement('div');
+        empty.className = 'achievements-empty';
+        empty.textContent = 'Пока пусто. Загрузи первый PDF — и он появится здесь.';
+        grid.appendChild(empty);
+        return;
+      }
+
+      items.forEach((item, index) => {
+        const card = document.createElement('div');
+        card.className = 'achievement-card';
+
+        const thumbHtml = item.thumb
+          ? `<img src="${item.thumb}" alt="Превью ${escapeHtml(item.name)}">`
+          : `<span class="loading-spinner">PDF</span>`;
+
+        card.innerHTML = `
+          <button class="remove-btn" title="Удалить" data-index="${index}">×</button>
+          <div class="pdf-thumb">
+            <span class="pdf-badge-corner">PDF</span>
+            ${thumbHtml}
+          </div>
+          <div class="pdf-name">${escapeHtml(item.name)}</div>
+          <div class="pdf-size">${formatSize(item.size)}</div>
+        `;
+
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('.remove-btn')) return;
+          window.open(item.data, '_blank');
+        });
+
+        card.querySelector('.remove-btn').addEventListener('click', (e) => {
+          e.stopPropagation();
+          const current = loadItems();
+          current.splice(index, 1);
+          if (saveItems(current)) render();
+        });
+
+        grid.appendChild(card);
+
+        // Ленивая дорисовка миниатюры, если её ещё нет
+        if (!item.thumb) {
+          renderThumbnail(item.data).then(thumb => {
+            if (!thumb) return;
+            const current = loadItems();
+            const idx = current.findIndex(x => x.name === item.name && x.size === item.size);
+            if (idx !== -1 && !current[idx].thumb) {
+              current[idx].thumb = thumb;
+              try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
+              } catch (e) { /* не поместилось — не страшно */ }
+
+              const thumbEl = card.querySelector('.pdf-thumb');
+              if (thumbEl) {
+                const spinner = thumbEl.querySelector('.loading-spinner');
+                if (spinner) spinner.remove();
+                const img = document.createElement('img');
+                img.src = thumb;
+                img.alt = 'Превью ' + item.name;
+                thumbEl.appendChild(img);
+              }
+            }
+          });
+        }
+      });
+    }
+
+    // -------- Загрузка файлов --------
+    fileInput.addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (files.length === 0) return;
+
+      const total = files.length;
+      let finished = 0;
+      const newItems = [];
+
+      function done() {
+        finished++;
+        if (finished < total) return;
+
+        if (newItems.length === 0) {
+          fileInput.value = '';
+          return;
+        }
+        const current = loadItems();
+        const merged = current.concat(newItems);
+        if (saveItems(merged)) {
+          hint.textContent = `Добавлено: ${newItems.length}. Всего: ${merged.length}.`;
+          render();
+        }
+        fileInput.value = '';
+      }
+
+      files.forEach(file => {
+        if (file.type !== 'application/pdf' && !file.name.toLowerCase().endsWith('.pdf')) {
+          alert(`«${file.name}» — не PDF. Пропускаю.`);
+          done();
+          return;
+        }
+        if (file.size > MAX_SIZE) {
+          alert(`«${file.name}» слишком большой (${formatSize(file.size)}). Максимум ${formatSize(MAX_SIZE)}.`);
+          done();
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = async () => {
+          const dataUrl = reader.result;
+          const thumb = await renderThumbnail(dataUrl);
+          newItems.push({
+            name: file.name,
+            size: file.size,
+            data: dataUrl,
+            thumb: thumb || null
+          });
+          done();
+        };
+        reader.onerror = () => {
+          alert(`Не удалось прочитать «${file.name}».`);
+          done();
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+
+    // Первая отрисовка
+    render();
+  })();
 </script>
 
 </body>
